@@ -1053,3 +1053,124 @@ input {
 .profile-camera-btn:active {
   transform: scale(.97);
 }
+
+/* ==========================
+   FRENZO CREATE POST DESIGN
+========================== */
+
+.create-post-card {
+  margin: 20px 16px 30px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.create-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.create-user h3 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.create-user p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+#postText {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: var(--input);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#postText::placeholder {
+  color: var(--muted);
+}
+
+.create-post-options {
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.create-post-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #21a66b;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.create-post-options label i {
+  font-size: 19px;
+}
+
+.post-image-preview {
+  position: relative;
+  margin-top: 15px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.post-image-preview img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background: var(--input);
+  display: block;
+}
+
+#removePostImage {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+#publishPostButton {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7357f5, #a78bff);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(115, 87, 245, .2);
+}
+
+#publishPostButton:active {
+  transform: scale(.98);
+}
+
+#publishPostButton i {
+  margin-right: 7px;
+}
