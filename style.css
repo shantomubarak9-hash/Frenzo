@@ -2028,3 +2028,30 @@ body.dark .post-card {
   color: var(--primary);
   background: var(--input);
 }
+/* FRENZO POST MORE BUTTON */
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.more-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 12px;
+  background: var(--input);
+  color: var(--muted);
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.more-btn:active {
+  transform: scale(0.9);
+  background: var(--border);
+  color: var(--primary);
+}
