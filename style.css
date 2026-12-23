@@ -1752,3 +1752,50 @@ body.dark .profile-main-card {
 body.dark .bottom-nav {
   box-shadow: 0 -8px 28px rgba(0, 0, 0, .25);
 }
+/* ==========================
+   FRENZO PREMIUM TOPBAR
+========================== */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(35, 25, 90, .035);
+  backdrop-filter: blur(18px);
+}
+
+.logo-area {
+  gap: 10px;
+}
+
+.logo-area img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.logo-area h2 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -.7px;
+}
+
+.header-actions {
+  gap: 9px;
+}
+
+.icon-btn {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: var(--input);
+  transition: transform .2s, background .2s;
+}
+
+.icon-btn:active {
+  transform: scale(.92);
+}
+
+body.dark .topbar {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+}
