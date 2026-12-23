@@ -27,15 +27,13 @@
     </div>
 
     <div class="header-actions">
-      <button class="icon-btn" id="searchButton" aria-label="Search">
+      <button class="icon-btn" id="searchButton">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
-
-      <button class="icon-btn" id="messageButton" aria-label="Messages">
+      <button class="icon-btn" id="messageButton">
         <i class="fa-regular fa-comment-dots"></i>
       </button>
-
-      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Change theme">
+      <button class="icon-btn theme-toggle" id="themeToggle">
         <i class="fa-solid fa-moon"></i>
       </button>
     </div>
@@ -43,133 +41,242 @@
 
   <main>
 
-    <section class="welcome">
-      <div class="welcome-content">
-        <p class="welcome-small">YOUR WORLD, YOUR PEOPLE</p>
-        <h1>Explore your<br><span>social universe.</span></h1>
-        <p class="welcome-text">Connect, share and discover something new.</p>
-      </div>
-      <div class="welcome-art">
-        <i class="fa-solid fa-globe"></i>
-      </div>
-    </section>
+    <!-- HOME PAGE -->
+    <section id="homePage" class="app-page">
 
-    <section class="stories-section">
-      <div class="section-heading">
-        <h2>Stories</h2>
-        <span>See all <i class="fa-solid fa-chevron-right"></i></span>
-      </div>
+      <section class="welcome">
+        <div class="welcome-content">
+          <p class="welcome-small">YOUR WORLD, YOUR PEOPLE</p>
+          <h1>Explore your<br><span>social universe.</span></h1>
+          <p class="welcome-text">Connect, share and discover something new.</p>
+        </div>
+        <div class="welcome-art">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+      </section>
 
-      <div class="stories">
+      <section class="stories-section">
+        <div class="section-heading">
+          <h2>Stories</h2>
+          <span>See all <i class="fa-solid fa-chevron-right"></i></span>
+        </div>
 
-        <div class="story">
-          <div class="story-avatar add-avatar">
-            <i class="fa-solid fa-plus"></i>
+        <div class="stories">
+          <div class="story">
+            <div class="story-avatar add-avatar">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <span>Your story</span>
           </div>
-          <span>Your story</span>
+          <div class="story">
+            <div class="story-avatar avatar-one">A</div>
+            <span>Alex</span>
+          </div>
+          <div class="story">
+            <div class="story-avatar avatar-two">S</div>
+            <span>Sara</span>
+          </div>
+          <div class="story">
+            <div class="story-avatar avatar-three">J</div>
+            <span>James</span>
+          </div>
+          <div class="story">
+            <div class="story-avatar avatar-four">M</div>
+            <span>Mia</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="feed-section">
+        <div class="section-heading">
+          <h2>Discover</h2>
+          <span>For you <i class="fa-solid fa-chevron-down"></i></span>
         </div>
 
-        <div class="story">
-          <div class="story-avatar avatar-one">A</div>
-          <span>Alex</span>
+        <div class="create-post">
+          <div class="profile-avatar">F</div>
+          <button class="post-input" id="openPost">
+            What's happening today?
+          </button>
+          <button class="photo-btn" id="photoButton">
+            <i class="fa-regular fa-image"></i>
+          </button>
         </div>
 
-        <div class="story">
-          <div class="story-avatar avatar-two">S</div>
-          <span>Sara</span>
-        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
 
-        <div class="story">
-          <div class="story-avatar avatar-three">J</div>
-          <span>James</span>
-        </div>
+        <div id="postsContainer">
+          <article class="post-card">
+            <div class="post-header">
+              <div class="post-user">
+                <div class="user-avatar avatar-one">A</div>
+                <div>
+                  <h3>Alex Morgan <i class="fa-solid fa-circle-check verified"></i></h3>
+                  <p>2 hours ago · <i class="fa-solid fa-earth-americas"></i></p>
+                </div>
+              </div>
+              <button class="more-btn">
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            </div>
 
-        <div class="story">
-          <div class="story-avatar avatar-four">M</div>
-          <span>Mia</span>
-        </div>
+            <p class="post-caption">
+              Every new day is a new opportunity to create something amazing. ✨
+              <br><br>
+              Keep exploring. Keep growing.
+            </p>
 
-      </div>
-    </section>
-
-    <section class="feed-section">
-
-      <div class="section-heading">
-        <h2>Discover</h2>
-        <span>For you <i class="fa-solid fa-chevron-down"></i></span>
-      </div>
-
-      <div class="create-post">
-        <div class="profile-avatar">F</div>
-
-        <button class="post-input" id="openPost">
-          What's happening today?
-        </button>
-
-        <button class="photo-btn" id="photoButton" aria-label="Photo">
-          <i class="fa-regular fa-image"></i>
-        </button>
-      </div>
-
-      <input type="file" id="photoInput" accept="image/*" hidden>
-
-      <div id="postsContainer">
-
-        <article class="post-card">
-
-          <div class="post-header">
-            <div class="post-user">
-              <div class="user-avatar avatar-one">A</div>
-              <div>
-                <h3>Alex Morgan <i class="fa-solid fa-circle-check verified"></i></h3>
-                <p>2 hours ago · <i class="fa-solid fa-earth-americas"></i></p>
+            <div class="post-image image-one">
+              <div class="image-overlay">
+                <span>EXPLORE MORE</span>
+                <h2>Find your<br>next adventure.</h2>
               </div>
             </div>
 
-            <button class="more-btn" aria-label="More options">
-              <i class="fa-solid fa-ellipsis"></i>
-            </button>
-          </div>
+            <div class="post-stats">
+              <span><i class="fa-solid fa-heart"></i> <b class="likeCount">248</b> likes</span>
+              <span>32 comments · 12 shares</span>
+            </div>
 
-          <p class="post-caption">
-            Every new day is a new opportunity to create something amazing. ✨
-            <br><br>
-            Keep exploring. Keep growing.
-          </p>
+            <div class="post-actions">
+              <button class="action-btn like-btn">
+                <i class="fa-regular fa-heart"></i> Like
+              </button>
+              <button class="action-btn comment-btn">
+                <i class="fa-regular fa-comment"></i> Comment
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fa-solid fa-share"></i> Share
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
 
-          <div class="post-image image-one">
-            <div class="image-overlay">
-              <span>EXPLORE MORE</span>
-              <h2>Find your<br>next adventure.</h2>
+
+    <!-- FRIENDS PAGE -->
+    <section id="friendsPage" class="app-page" hidden>
+
+      <div class="friends-heading">
+        <p class="welcome-small">YOUR SOCIAL CIRCLE</p>
+        <h1>Friends<span>.</span></h1>
+        <p>Connect with people and grow your circle.</p>
+      </div>
+
+      <div class="friends-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="friendSearch"
+          placeholder="Search friends...">
+      </div>
+
+      <section class="friends-section">
+        <div class="section-heading">
+          <h2>Friend Requests</h2>
+          <span id="requestCount">2 Requests</span>
+        </div>
+
+        <div id="friendRequests">
+
+          <div class="friend-card" data-name="Daniel Smith">
+            <div class="friend-avatar avatar-one">D</div>
+            <div class="friend-info">
+              <h3>Daniel Smith</h3>
+              <p>5 mutual friends</p>
+              <div class="friend-actions">
+                <button class="friend-accept">Confirm</button>
+                <button class="friend-remove">Delete</button>
+              </div>
             </div>
           </div>
 
-          <div class="post-stats">
-            <span><i class="fa-solid fa-heart"></i> <b class="likeCount">248</b> likes</span>
-            <span>32 comments · 12 shares</span>
+          <div class="friend-card" data-name="Olivia Brown">
+            <div class="friend-avatar avatar-two">O</div>
+            <div class="friend-info">
+              <h3>Olivia Brown</h3>
+              <p>2 mutual friends</p>
+              <div class="friend-actions">
+                <button class="friend-accept">Confirm</button>
+                <button class="friend-remove">Delete</button>
+              </div>
+            </div>
           </div>
 
-          <div class="post-actions">
-            <button class="action-btn like-btn">
-              <i class="fa-regular fa-heart"></i> Like
-            </button>
-            <button class="action-btn comment-btn">
-              <i class="fa-regular fa-comment"></i> Comment
-            </button>
-            <button class="action-btn share-btn">
-              <i class="fa-solid fa-share"></i> Share
-            </button>
+        </div>
+      </section>
+
+      <section class="friends-section">
+        <div class="section-heading">
+          <h2>People You May Know</h2>
+          <span>Discover</span>
+        </div>
+
+        <div id="suggestedFriends">
+
+          <div class="friend-card" data-name="Sophia Wilson">
+            <div class="friend-avatar avatar-three">S</div>
+            <div class="friend-info">
+              <h3>Sophia Wilson</h3>
+              <p>8 mutual friends</p>
+              <button class="friend-add">+ Add Friend</button>
+            </div>
           </div>
 
-        </article>
+          <div class="friend-card" data-name="Noah Johnson">
+            <div class="friend-avatar avatar-four">N</div>
+            <div class="friend-info">
+              <h3>Noah Johnson</h3>
+              <p>3 mutual friends</p>
+              <button class="friend-add">+ Add Friend</button>
+            </div>
+          </div>
 
+          <div class="friend-card" data-name="Emma Davis">
+            <div class="friend-avatar avatar-two">E</div>
+            <div class="friend-info">
+              <h3>Emma Davis</h3>
+              <p>6 mutual friends</p>
+              <button class="friend-add">+ Add Friend</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="friends-section">
+        <div class="section-heading">
+          <h2>My Friends</h2>
+          <span id="myFriendCount">0 Friends</span>
+        </div>
+
+        <div id="myFriends">
+          <p class="empty-friends">
+            Your confirmed friends will appear here.
+          </p>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- OTHER PAGES -->
+    <section id="notificationsPage" class="app-page" hidden>
+      <div class="friends-heading">
+        <h1>Notifications<span>.</span></h1>
+        <p>Your latest updates will appear here.</p>
+      </div>
+    </section>
+
+    <section id="profilePage" class="app-page" hidden>
+      <div class="friends-heading">
+        <h1>My Profile<span>.</span></h1>
+        <p>Your Frenzo profile is coming together.</p>
       </div>
     </section>
 
   </main>
 
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-
     <button class="nav-item active" data-page="Home">
       <i class="fa-solid fa-house"></i>
       <span>Home</span>
@@ -194,7 +301,6 @@
       <i class="fa-regular fa-user"></i>
       <span>Profile</span>
     </button>
-
   </nav>
 
 </div>
