@@ -1369,3 +1369,76 @@ input {
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
+
+/* ==========================
+   FRENZO PREMIUM STORIES
+========================== */
+
+.stories-section {
+  margin-top: 28px;
+  margin-bottom: 25px;
+}
+
+.stories {
+  gap: 17px;
+  padding: 5px 3px 14px;
+  scroll-behavior: smooth;
+}
+
+.story {
+  min-width: 65px;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+
+.story:active {
+  transform: scale(.94);
+}
+
+.story-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 21px;
+  margin-bottom: 9px;
+  border: 3px solid var(--surface);
+  outline: 2px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(115, 87, 245, .12);
+  transition: .25s ease;
+}
+
+.add-avatar {
+  background: linear-gradient(135deg, #f2edff, #ded3ff);
+  color: #7357f5;
+  outline: 2px dashed var(--primary);
+}
+
+.story:hover .story-avatar {
+  transform: translateY(-3px);
+}
+
+.story > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* STORY COLORS */
+
+.avatar-one {
+  background: linear-gradient(135deg, #ff9978, #eb547d);
+}
+
+.avatar-two {
+  background: linear-gradient(135deg, #54b7c9, #3763b7);
+}
+
+.avatar-three {
+  background: linear-gradient(135deg, #8c72ed, #d66cc5);
+}
+
+.avatar-four {
+  background: linear-gradient(135deg, #ffbf54, #ff775d);
+}
