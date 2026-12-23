@@ -1799,3 +1799,72 @@ body.dark .bottom-nav {
 body.dark .topbar {
   box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
 }
+/* ==========================
+   FRENZO MOBILE RESPONSIVE
+========================== */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+@media (max-width: 480px) {
+  .welcome {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .stories-section,
+  .feed-section {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .post-card {
+    padding: 14px;
+  }
+
+  .profile-main-card {
+    padding: 16px;
+  }
+
+  .create-post-card {
+    padding: 16px;
+  }
+
+  .bottom-nav {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+}
+
+@media (min-width: 700px) {
+  .app {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+}
