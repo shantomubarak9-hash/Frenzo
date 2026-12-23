@@ -397,6 +397,60 @@
 </section>
 
 
+<section id="createPage" class="app-page" hidden>
+
+  <div class="friends-heading">
+    <p class="welcome-small">SHARE YOUR MOMENT</p>
+    <h1>Create Post<span>.</span></h1>
+    <p>What's happening today?</p>
+  </div>
+
+  <div class="create-post-card">
+
+    <div class="create-user">
+      <div class="user-avatar">F</div>
+      <div>
+        <h3 id="createUserName">Frenzo User</h3>
+        <p>Share with everyone</p>
+      </div>
+    </div>
+
+    <textarea
+      id="postText"
+      placeholder="What's on your mind?"
+      maxlength="2000"
+    ></textarea>
+
+    <div id="postImagePreview" class="post-image-preview" hidden>
+      <img id="selectedPostImage" src="" alt="Selected photo">
+      <button id="removePostImage" type="button">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="create-post-options">
+      <label for="createPhotoInput">
+        <i class="fa-solid fa-image"></i>
+        Photo
+      </label>
+
+      <input
+        type="file"
+        id="createPhotoInput"
+        accept="image/*"
+        hidden
+      >
+    </div>
+
+    <button id="publishPostButton" type="button">
+      <i class="fa-solid fa-paper-plane"></i>
+      Publish Post
+    </button>
+
+  </div>
+
+</section>
+
   </main>
 
   <!-- BOTTOM NAVIGATION -->
