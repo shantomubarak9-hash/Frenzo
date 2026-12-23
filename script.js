@@ -386,9 +386,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const avatar = document.createElement("div");
       avatar.className = "user-avatar";
-      avatar.textContent = post.author === "You" ? "F" : "U";
-      avatar.style.background =
-        "linear-gradient(135deg,#7357f5,#b18cff)";
+      if (post.author === "You" && profileData.photo) {
+  const avatarImage = document.createElement("img");
+  avatarImage.src = profileData.photo;
+  avatarImage.alt = "Profile Photo";
+  avatarImage.style.width = "100%";
+  avatarImage.style.height = "100%";
+  avatarImage.style.objectFit = "cover";
+  avatarImage.style.borderRadius = "50%";
+
+  avatar.appendChild(avatarImage);
+} else {
+  avatar.textContent = post.author === "You" ? "F" : "U";
+  avatar.style.background =
+    "linear-gradient(135deg,#7357f5,#b18cff)";
+}
 
       const userInfo = document.createElement("div");
 
