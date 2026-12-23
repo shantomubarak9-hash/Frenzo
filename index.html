@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101126">
-  <meta name="description" content="Frenzo - Connect, Share and Explore">
-  <title>Frenzo - Connect Beyond</title>
+  <meta name="theme-color" content="#f6f7fc">
+  <meta name="description" content="Frenzo - Connect. Share. Explore.">
+  <title>Frenzo - Social Universe</title>
 
+  <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,92 +18,105 @@
 
 <body>
 
-  <div class="app">
+<div class="app">
 
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon">F</div>
-        <span>frenzo<span class="brand-dot">.</span></span>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="Frenzo" class="brand-logo">
+      <span>frenzo<span class="brand-dot">.</span></span>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchButton" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn" id="messageButton" aria-label="Messages">
+        <i class="fa-regular fa-comment-dots"></i>
+      </button>
+
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Change theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <div class="welcome-content">
+        <p class="welcome-small">YOUR WORLD, YOUR PEOPLE</p>
+        <h1>Explore your<br><span>social universe.</span></h1>
+        <p class="welcome-text">Connect, share and discover something new.</p>
+      </div>
+      <div class="welcome-art">
+        <i class="fa-solid fa-globe"></i>
+      </div>
+    </section>
+
+    <section class="stories-section">
+      <div class="section-heading">
+        <h2>Stories</h2>
+        <span>See all <i class="fa-solid fa-chevron-right"></i></span>
       </div>
 
-      <div class="header-actions">
-        <button class="icon-btn" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
+      <div class="stories">
+
+        <div class="story">
+          <div class="story-avatar add-avatar">
+            <i class="fa-solid fa-plus"></i>
+          </div>
+          <span>Your story</span>
+        </div>
+
+        <div class="story">
+          <div class="story-avatar avatar-one">A</div>
+          <span>Alex</span>
+        </div>
+
+        <div class="story">
+          <div class="story-avatar avatar-two">S</div>
+          <span>Sara</span>
+        </div>
+
+        <div class="story">
+          <div class="story-avatar avatar-three">J</div>
+          <span>James</span>
+        </div>
+
+        <div class="story">
+          <div class="story-avatar avatar-four">M</div>
+          <span>Mia</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="feed-section">
+
+      <div class="section-heading">
+        <h2>Discover</h2>
+        <span>For you <i class="fa-solid fa-chevron-down"></i></span>
+      </div>
+
+      <div class="create-post">
+        <div class="profile-avatar">F</div>
+
+        <button class="post-input" id="openPost">
+          What's happening today?
         </button>
-        <button class="icon-btn" aria-label="Messages">
-          <i class="fa-regular fa-comment-dots"></i>
+
+        <button class="photo-btn" id="photoButton" aria-label="Photo">
+          <i class="fa-regular fa-image"></i>
         </button>
       </div>
-    </header>
 
-    <main>
+      <input type="file" id="photoInput" accept="image/*" hidden>
 
-      <section class="welcome">
-        <div>
-          <p class="welcome-small">YOUR WORLD, YOUR PEOPLE</p>
-          <h1>Explore your<br><span>social universe.</span></h1>
-          <p class="welcome-text">
-            Connect, share and discover something new.
-          </p>
-        </div>
-        <div class="welcome-art">
-          <i class="fa-solid fa-globe"></i>
-        </div>
-      </section>
-
-      <section class="stories-section">
-        <div class="section-heading">
-          <h2>Stories</h2>
-          <span>See all</span>
-        </div>
-
-        <div class="stories">
-          <div class="story add-story">
-            <div class="story-avatar add-avatar">
-              <i class="fa-solid fa-plus"></i>
-            </div>
-            <span>Your story</span>
-          </div>
-
-          <div class="story">
-            <div class="story-avatar avatar-one">A</div>
-            <span>Alex</span>
-          </div>
-
-          <div class="story">
-            <div class="story-avatar avatar-two">S</div>
-            <span>Sara</span>
-          </div>
-
-          <div class="story">
-            <div class="story-avatar avatar-three">J</div>
-            <span>James</span>
-          </div>
-
-          <div class="story">
-            <div class="story-avatar avatar-four">M</div>
-            <span>Mia</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="feed-section">
-        <div class="section-heading">
-          <h2>Discover</h2>
-          <span>For you <i class="fa-solid fa-chevron-down"></i></span>
-        </div>
-
-        <div class="create-post">
-          <div class="profile-avatar">F</div>
-          <button class="post-input" id="openPost">
-            What's happening today?
-          </button>
-          <button class="photo-btn" aria-label="Add photo">
-            <i class="fa-regular fa-image"></i>
-          </button>
-        </div>
+      <div id="postsContainer">
 
         <article class="post-card">
+
           <div class="post-header">
             <div class="post-user">
               <div class="user-avatar avatar-one">A</div>
@@ -111,6 +125,7 @@
                 <p>2 hours ago · <i class="fa-solid fa-earth-americas"></i></p>
               </div>
             </div>
+
             <button class="more-btn" aria-label="More options">
               <i class="fa-solid fa-ellipsis"></i>
             </button>
@@ -130,56 +145,60 @@
           </div>
 
           <div class="post-stats">
-            <span><i class="fa-solid fa-heart"></i> <b id="likeCount">248</b> likes</span>
+            <span><i class="fa-solid fa-heart"></i> <b class="likeCount">248</b> likes</span>
             <span>32 comments · 12 shares</span>
           </div>
 
           <div class="post-actions">
-            <button class="action-btn like-btn" id="likeButton">
+            <button class="action-btn like-btn">
               <i class="fa-regular fa-heart"></i> Like
             </button>
-            <button class="action-btn">
+            <button class="action-btn comment-btn">
               <i class="fa-regular fa-comment"></i> Comment
             </button>
-            <button class="action-btn">
+            <button class="action-btn share-btn">
               <i class="fa-solid fa-share"></i> Share
             </button>
           </div>
+
         </article>
 
-      </section>
+      </div>
+    </section>
 
-    </main>
+  </main>
 
-    <nav class="bottom-nav">
-      <button class="nav-item active">
-        <i class="fa-solid fa-house"></i>
-        <span>Home</span>
-      </button>
+  <nav class="bottom-nav">
 
-      <button class="nav-item">
-        <i class="fa-solid fa-user-group"></i>
-        <span>Friends</span>
-      </button>
+    <button class="nav-item active" data-page="Home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </button>
 
-      <button class="nav-item create-nav" id="createButton">
-        <i class="fa-solid fa-plus"></i>
-        <span>Create</span>
-      </button>
+    <button class="nav-item" data-page="Friends">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Friends</span>
+    </button>
 
-      <button class="nav-item">
-        <i class="fa-regular fa-bell"></i>
-        <span>Alerts</span>
-      </button>
+    <button class="nav-item create-nav" id="createButton">
+      <i class="fa-solid fa-plus"></i>
+      <span>Create</span>
+    </button>
 
-      <button class="nav-item">
-        <i class="fa-regular fa-user"></i>
-        <span>Profile</span>
-      </button>
-    </nav>
+    <button class="nav-item" data-page="Notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span>Alerts</span>
+    </button>
 
-  </div>
+    <button class="nav-item" data-page="Profile">
+      <i class="fa-regular fa-user"></i>
+      <span>Profile</span>
+    </button>
 
-  <script src="script.js"></script>
+  </nav>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
