@@ -1,79 +1,90 @@
 
-// ==================================
-// FRENZO - MAIN JAVASCRIPT
-// ==================================
+// ======================================
+// FRENZO - MAIN APP JAVASCRIPT
+// ======================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // LIKE SYSTEM
-  const likeButton = document.getElementById("likeButton");
-  const likeCount = document.getElementById("likeCount");
+  // 1. LIGHT / DARK MODE
 
-  if (likeButton && likeCount) {
-    let liked = false;
-    let count = Number(likeCount.textContent);
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = themeToggle.querySelector("i");
 
-    likeButton.addEventListener("click", () => {
-      liked = !liked;
+  function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+
+    themeIcon.className = theme === "dark"
+      ? "fa-solid fa-sun"
+      : "fa-solid fa-moon";
+
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        "content",
+        theme === "dark" ? "#10101e" : "#f6f7fc"
+      );
+
+    localStorage.setItem("frenzo-theme", theme);
+  }
+
+  const savedTheme = localStorage.getItem("frenzo-theme") || "light";
+  applyTheme(savedTheme);
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("dark")
+      ? "light"
+      : "dark";
+
+    applyTheme(newTheme);
+  });
+
+
+  // 2. LIKE SYSTEM
+
+  function setupLike(button) {
+    button.addEventListener("click", () => {
+      const card = button.closest(".post-card");
+      const countElement = card.querySelector(".likeCount");
+
+      const icon = button.querySelector("i");
+      let count = Number(countElement.textContent);
+
+      const liked = button.classList.toggle("liked");
 
       if (liked) {
         count++;
-        likeButton.classList.add("liked");
-        likeButton.innerHTML =
-          '<i class="fa-solid fa-heart"></i> Liked';
+        icon.className = "fa-solid fa-heart";
+        button.innerHTML = '<i class="fa-solid fa-heart"></i> Liked';
+        button.classList.add("liked");
       } else {
         count--;
-        likeButton.classList.remove("liked");
-        likeButton.innerHTML =
-          '<i class="fa-regular fa-heart"></i> Like';
+        button.innerHTML = '<i class="fa-regular fa-heart"></i> Like';
+        button.classList.remove("liked");
       }
 
-      likeCount.textContent = count;
+      countElement.textContent = count;
     });
   }
 
-  // BOTTOM NAVIGATION
-  const navItems = document.querySelectorAll(".nav-item");
+  document.querySelectorAll(".like-btn").forEach(setupLike);
 
-  navItems.forEach((item) => {
-    item.addEventListener("click", () => {
 
-      navItems.forEach((nav) => {
-        nav.classList.remove("active");
-      });
+  // 3. CREATE POST
 
-      item.classList.add("active");
-
-      const label = item.querySelector("span")?.textContent;
-
-      if (label === "Home") {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      }
-
-      if (label && label !== "Home") {
-        console.log("Frenzo navigation:", label);
-      }
-    });
-  });
-
-  // CREATE POST BUTTON
+  const postsContainer = document.getElementById("postsContainer");
   const openPost = document.getElementById("openPost");
   const createButton = document.getElementById("createButton");
 
-  function createNewPost() {
+  function createPost() {
     const message = prompt("What's happening today?");
 
     if (!message || !message.trim()) return;
 
-    const feed = document.querySelector(".feed-section");
+    addPost(message.trim());
+  }
 
-    if (!feed) return;
+  function addPost(message, imageUrl = null) {
 
     const post = document.createElement("article");
-
     post.className = "post-card";
 
     post.innerHTML = `
@@ -95,65 +106,155 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <p class="post-caption"></p>
 
+      ${imageUrl ? '<img class="user-post-image" alt="Post image">' : ''}
+
       <div class="post-stats">
-        <span><i class="fa-solid fa-heart"></i> 0 likes</span>
+        <span><i class="fa-solid fa-heart"></i>
+          <b class="likeCount">0</b> likes
+        </span>
         <span>0 comments · 0 shares</span>
       </div>
 
       <div class="post-actions">
-        <button class="action-btn">
+        <button class="action-btn like-btn">
           <i class="fa-regular fa-heart"></i> Like
         </button>
-        <button class="action-btn">
+        <button class="action-btn comment-btn">
           <i class="fa-regular fa-comment"></i> Comment
         </button>
-        <button class="action-btn">
+        <button class="action-btn share-btn">
           <i class="fa-solid fa-share"></i> Share
         </button>
       </div>
     `;
 
-    post.querySelector(".post-caption").textContent =
-      message.trim();
+    post.querySelector(".post-caption").textContent = message;
 
-    const heading = feed.querySelector(".section-heading");
+    if (imageUrl) {
+      post.querySelector(".user-post-image").src = imageUrl;
+    }
 
-    heading.insertAdjacentElement("afterend", post);
+    setupLike(post.querySelector(".like-btn"));
+
+    postsContainer.prepend(post);
+    post.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  if (openPost) {
-    openPost.addEventListener("click", createNewPost);
-  }
+  openPost.addEventListener("click", createPost);
+  createButton.addEventListener("click", createPost);
 
-  if (createButton) {
-    createButton.addEventListener("click", createNewPost);
-  }
 
-  // SEARCH BUTTON
-  const searchButton = document.querySelector(
-    ".header-actions .icon-btn:first-child"
-  );
+  // 4. PHOTO POST
 
-  if (searchButton) {
-    searchButton.addEventListener("click", () => {
-      const search = prompt("Search Frenzo");
+  const photoButton = document.getElementById("photoButton");
+  const photoInput = document.getElementById("photoInput");
 
-      if (search && search.trim()) {
-        alert("Search feature coming soon: " + search.trim());
+  photoButton.addEventListener("click", () => {
+    photoInput.click();
+  });
+
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image must be smaller than 5 MB.");
+      photoInput.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const caption = prompt("Write something about this photo:");
+
+      if (caption === null) return;
+
+      addPost(caption.trim(), reader.result);
+      photoInput.value = "";
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+
+  // 5. SEARCH
+
+  document.getElementById("searchButton")
+    .addEventListener("click", () => {
+
+      const query = prompt("Search Frenzo:");
+
+      if (query && query.trim()) {
+        alert("Search system will be connected in a future update.");
       }
     });
-  }
 
-  // MESSAGE BUTTON
-  const messageButton = document.querySelector(
-    ".header-actions .icon-btn:nth-child(2)"
-  );
 
-  if (messageButton) {
-    messageButton.addEventListener("click", () => {
-      alert("Frenzo Messenger is coming soon!");
+  // 6. MESSENGER
+
+  document.getElementById("messageButton")
+    .addEventListener("click", () => {
+      alert("Frenzo Messenger is coming in a future update!");
     });
-  }
 
-  console.log("Frenzo initialized successfully!");
+
+  // 7. NAVIGATION
+
+  const navItems = document.querySelectorAll(".nav-item[data-page]");
+
+  navItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+      navItems.forEach(nav => nav.classList.remove("active"));
+      item.classList.add("active");
+
+      const page = item.dataset.page;
+
+      if (page === "Home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert(page + " page is coming soon!");
+      }
+    });
+  });
+
+
+  // 8. POST BUTTONS
+
+  document.addEventListener("click", event => {
+
+    if (event.target.closest(".comment-btn")) {
+      alert("Comment feature is coming soon!");
+    }
+
+    if (event.target.closest(".share-btn")) {
+      const card = event.target.closest(".post-card");
+      const text = card.querySelector(".post-caption").textContent;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Frenzo Post",
+          text: text
+        }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text)
+          .then(() => alert("Post text copied!"))
+          .catch(() => alert("Sharing is not available."));
+      } else {
+        alert("Sharing is not available.");
+      }
+    }
+
+  });
+
+
+  console.log("Frenzo App Loaded Successfully!");
 });
