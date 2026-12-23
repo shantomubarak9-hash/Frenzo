@@ -583,16 +583,86 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+
   // ==========================
-  // CREATE POST SYSTEM
+  // PREMIUM CREATE POST SYSTEM
   // ==========================
 
-  function createPost() {
-    const message = prompt("What's happening today?");
+  const createPage = document.getElementById("createPage");
+  const createPhotoInput = document.getElementById("createPhotoInput");
+  const postText = document.getElementById("postText");
+  const selectedPostImage = document.getElementById("selectedPostImage");
+  const postImagePreview = document.getElementById("postImagePreview");
+  const removePostImage = document.getElementById("removePostImage");
+  const publishPostButton = document.getElementById("publishPostButton");
+  const createUserName = document.getElementById("createUserName");
 
-    if (message === null) return;
+  let createSelectedImage = "";
 
-    if (!message.trim() && !selectedImage) {
+  function openCreatePage() {
+    showPage("Create");
+
+    if (createUserName) {
+      createUserName.textContent = profileData.name;
+    }
+  }
+
+  createButton?.addEventListener("click", openCreatePage);
+
+  openPost?.addEventListener("click", openCreatePage);
+
+  createPhotoInput?.addEventListener("change", async () => {
+    const file = createPhotoInput.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      createPhotoInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image must be smaller than 5 MB.");
+      createPhotoInput.value = "";
+      return;
+    }
+
+    try {
+      createSelectedImage = await compressImage(file);
+
+      if (selectedPostImage) {
+        selectedPostImage.src = createSelectedImage;
+      }
+
+      if (postImagePreview) {
+        postImagePreview.hidden = false;
+      }
+    } catch (error) {
+      alert("Unable to load this image.");
+      createSelectedImage = "";
+    }
+  });
+
+  removePostImage?.addEventListener("click", () => {
+    createSelectedImage = "";
+
+    if (createPhotoInput) {
+      createPhotoInput.value = "";
+    }
+
+    if (selectedPostImage) {
+      selectedPostImage.removeAttribute("src");
+    }
+
+    if (postImagePreview) {
+      postImagePreview.hidden = true;
+    }
+  });
+
+  publishPostButton?.addEventListener("click", () => {
+    const message = postText?.value.trim() || "";
+
+    if (!message && !createSelectedImage) {
       alert("Write something or select a photo first.");
       return;
     }
@@ -600,8 +670,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const newPost = {
       id: "post-" + Date.now() + "-" + Math.random(),
       author: "You",
-      caption: message.trim(),
-      image: selectedImage,
+      caption: message,
+      image: createSelectedImage,
       likes: 0,
       liked: false,
       comments: 0,
@@ -610,18 +680,32 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     posts.unshift(newPost);
-    selectedImage = "";
-
-    if (photoInput) photoInput.value = "";
 
     savePosts();
     renderPosts();
+    renderProfile();
+
+    if (postText) postText.value = "";
+
+    createSelectedImage = "";
+
+    if (createPhotoInput) {
+      createPhotoInput.value = "";
+    }
+
+    if (selectedPostImage) {
+      selectedPostImage.removeAttribute("src");
+    }
+
+    if (postImagePreview) {
+      postImagePreview.hidden = true;
+    }
 
     showPage("Home");
-  }
 
-  openPost?.addEventListener("click", createPost);
-  createButton?.addEventListener("click", createPost);
+    alert("Your post has been published!");
+  });
+
 
   // ==========================
   // DELETE POST SYSTEM
