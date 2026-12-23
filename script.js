@@ -427,6 +427,28 @@ document.addEventListener("DOMContentLoaded", () => {
         image.alt = "Post image";
         card.appendChild(image);
       }
+      // POST COMMENTS DISPLAY
+
+if (Array.isArray(post.commentList) && post.commentList.length > 0) {
+  const commentsBox = document.createElement("div");
+  commentsBox.className = "post-comments";
+
+  post.commentList.forEach((comment) => {
+    const commentItem = document.createElement("p");
+    commentItem.className = "post-comment-item";
+
+    const commentName = document.createElement("strong");
+    commentName.textContent = comment.name + ": ";
+
+    const commentText = document.createElement("span");
+    commentText.textContent = comment.text;
+
+    commentItem.append(commentName, commentText);
+    commentsBox.appendChild(commentItem);
+  });
+
+  card.appendChild(commentsBox);
+}
 
       const stats = document.createElement("div");
       stats.className = "post-stats";
