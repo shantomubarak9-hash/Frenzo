@@ -1384,7 +1384,8 @@ document.addEventListener("DOMContentLoaded", () => {
   Friends: "friendsPage",
   Create: "createPage",
   Notifications: "notificationsPage",
-  Profile: "profilePage"
+  Profile: "profilePage",
+  Search: "searchPage"
 };
 
 function showPage(pageName) {
