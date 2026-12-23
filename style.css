@@ -1987,3 +1987,44 @@ textarea {
 body.dark .post-card {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
+/* FRENZO PREMIUM POST ACTIONS */
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.post-actions .action-btn {
+  flex: 1;
+  min-height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.post-actions .action-btn:active {
+  background: var(--input);
+  transform: scale(0.96);
+}
+
+.post-actions .like-btn.liked {
+  color: #ef476f;
+}
+
+.post-actions .comment-btn:hover,
+.post-actions .share-btn:hover {
+  color: var(--primary);
+  background: var(--input);
+}
