@@ -1634,3 +1634,69 @@ body.dark .post-card {
 body.dark .notification-card {
   box-shadow: 0 7px 22px rgba(0, 0, 0, .15);
 }
+/* ==========================
+   FRENZO PREMIUM PROFILE
+========================== */
+
+.profile-cover {
+  height: 175px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7357f5, #b58cff, #e0c5ff);
+  box-shadow: 0 10px 25px rgba(115, 87, 245, .15);
+}
+
+.profile-main-card {
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: -5px;
+  box-shadow: 0 8px 25px rgba(35, 25, 90, .06);
+}
+
+.profile-avatar {
+  border: 4px solid var(--surface);
+  box-shadow: 0 5px 18px rgba(115, 87, 245, .18);
+}
+
+.profile-user-info h2 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.profile-user-info p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edit-profile-btn {
+  border-radius: 13px;
+  min-height: 43px;
+  font-weight: 700;
+  transition: transform .2s;
+}
+
+.edit-profile-btn:active {
+  transform: scale(.96);
+}
+
+.profile-stats {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 17px;
+}
+
+.profile-stats h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.profile-stats p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+body.dark .profile-main-card {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .16);
+}
