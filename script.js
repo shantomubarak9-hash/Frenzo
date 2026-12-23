@@ -396,7 +396,11 @@ document.addEventListener("DOMContentLoaded", () => {
       name.textContent = post.author || "You";
 
       const time = document.createElement("p");
-      time.textContent = "Frenzo Post · 🌍";
+      time.textContent = "Frenzo Post · " + (
+  post.createdAt
+    ? new Date(post.createdAt).toLocaleString()
+    : "Just now"
+);
 
       userInfo.append(name, time);
       user.append(avatar, userInfo);
