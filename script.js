@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const STORAGE_KEY = "frenzo-posts-v1";
   const FRIENDS_KEY = "frenzo-friends-v1";
+  const NOTIFICATIONS_KEY = "frenzo-notifications-v1";
 
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = themeToggle?.querySelector("i");
@@ -51,6 +52,263 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.classList.contains("dark") ? "light" : "dark"
     );
   });
+
+  // ==========================
+  // NOTIFICATIONS STORAGE
+  // ==========================
+
+  let notifications = [];
+
+  try {
+    const savedNotifications = localStorage.getItem(
+      NOTIFICATIONS_KEY
+    );
+
+    if (savedNotifications) {
+      notifications = JSON.parse(savedNotifications);
+
+      if (!Array.isArray(notifications)) {
+        notifications = [];
+      }
+    }
+  } catch (error) {
+    notifications = [];
+  }
+
+  function saveNotifications() {
+    localStorage.setItem(
+      NOTIFICATIONS_KEY,
+      JSON.stringify(notifications)
+    );
+  }
+
+  // ==========================
+  // ADD NOTIFICATION
+  // ==========================
+
+  function addNotification(type, name, message) {
+    const notification = {
+      id: "notification-" + Date.now() + "-" + Math.random(),
+      type,
+      name,
+      message,
+      read: false,
+      createdAt: Date.now()
+    };
+
+    notifications.unshift(notification);
+
+    // Keep the latest 100 activities
+    notifications = notifications.slice(0, 100);
+
+    saveNotifications();
+    renderNotifications();
+  }
+
+  // ==========================
+  // NOTIFICATION TIME
+  // ==========================
+
+  function getNotificationTime(timestamp) {
+    const seconds = Math.floor(
+      (Date.now() - timestamp) / 1000
+    );
+
+    if (seconds < 60) return "Just now";
+
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return minutes + "m ago";
+
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return hours + "h ago";
+
+    const days = Math.floor(hours / 24);
+    if (days < 7) return days + "d ago";
+
+    return new Date(timestamp).toLocaleDateString();
+  }
+
+  // ==========================
+  // RENDER NOTIFICATIONS
+  // ==========================
+
+  const notificationsList = document.getElementById(
+    "notificationsList"
+  );
+
+  const notificationSummary = document.getElementById(
+    "notificationSummary"
+  );
+
+  let currentNotificationFilter = "all";
+
+  function renderNotifications() {
+    if (!notificationsList) return;
+
+    notificationsList.innerHTML = "";
+
+    const unreadCount = notifications.filter(
+      (item) => !item.read
+    ).length;
+
+    if (notificationSummary) {
+      notificationSummary.textContent = unreadCount
+        ? unreadCount + " unread update" +
+          (unreadCount === 1 ? "" : "s")
+        : "You're all caught up.";
+    }
+
+    const filteredNotifications = notifications.filter(
+      (item) => {
+        if (currentNotificationFilter === "unread") {
+          return !item.read;
+        }
+
+        return true;
+      }
+    );
+
+    if (filteredNotifications.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "notification-empty";
+
+      const emptyIcon = document.createElement("div");
+      emptyIcon.className = "notification-empty-icon";
+      emptyIcon.innerHTML =
+        '<i class="fa-regular fa-bell"></i>';
+
+      const heading = document.createElement("h3");
+      heading.textContent =
+        currentNotificationFilter === "unread"
+          ? "No unread notifications"
+          : "No notifications yet";
+
+      const description = document.createElement("p");
+      description.textContent =
+        currentNotificationFilter === "unread"
+          ? "You're all caught up!"
+          : "Your activities will appear here.";
+
+      empty.append(emptyIcon, heading, description);
+      notificationsList.appendChild(empty);
+
+      return;
+    }
+
+    filteredNotifications.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "notification-card";
+
+      if (!item.read) {
+        card.classList.add("unread");
+      }
+
+      const avatar = document.createElement("div");
+      avatar.className = "notification-avatar";
+
+      const icon = document.createElement("i");
+
+      const icons = {
+        friend: "fa-solid fa-user-plus",
+        like: "fa-solid fa-heart",
+        comment: "fa-solid fa-comment",
+        share: "fa-solid fa-share",
+        system: "fa-solid fa-bell"
+      };
+
+      icon.className = icons[item.type] || icons.system;
+      avatar.appendChild(icon);
+
+      const content = document.createElement("div");
+      content.className = "notification-content";
+
+      const message = document.createElement("p");
+      message.textContent = item.message;
+
+      const time = document.createElement("small");
+      time.textContent = getNotificationTime(item.createdAt);
+
+      content.append(message, time);
+
+      card.append(avatar, content);
+
+      if (!item.read) {
+        const dot = document.createElement("span");
+        dot.className = "notification-dot";
+        card.appendChild(dot);
+      }
+
+      card.addEventListener("click", () => {
+        const original = notifications.find(
+          (notification) => notification.id === item.id
+        );
+
+        if (original) {
+          original.read = true;
+          saveNotifications();
+          renderNotifications();
+        }
+      });
+
+      notificationsList.appendChild(card);
+    });
+  }
+
+  // ==========================
+  // NOTIFICATION FILTERS
+  // ==========================
+
+  document.querySelectorAll(".notification-filter")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        currentNotificationFilter = button.dataset.filter;
+
+        document.querySelectorAll(".notification-filter")
+          .forEach((filter) => {
+            filter.classList.toggle(
+              "active",
+              filter === button
+            );
+          });
+
+        renderNotifications();
+      });
+    });
+
+  // ==========================
+  // MARK ALL AS READ
+  // ==========================
+
+  document.getElementById("markAllRead")
+    ?.addEventListener("click", () => {
+      notifications.forEach((item) => {
+        item.read = true;
+      });
+
+      saveNotifications();
+      renderNotifications();
+    });
+
+  // ==========================
+  // CLEAR NOTIFICATIONS
+  // ==========================
+
+  document.getElementById("clearNotifications")
+    ?.addEventListener("click", () => {
+      if (notifications.length === 0) {
+        alert("There are no notifications to clear.");
+        return;
+      }
+
+      if (!confirm("Clear all notifications?")) return;
+
+      notifications = [];
+
+      saveNotifications();
+      renderNotifications();
+    });
+
+  renderNotifications();
 
   // ==========================
   // POST STORAGE
@@ -237,6 +495,14 @@ document.addEventListener("DOMContentLoaded", () => {
       (Number(post.likes) || 0) + (post.liked ? 1 : -1)
     );
 
+    if (post.liked) {
+      addNotification(
+        "like",
+        post.author,
+        "You liked a post by " + post.author + "."
+      );
+    }
+
     savePosts();
     renderPosts();
   });
@@ -406,6 +672,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (comment && comment.trim()) {
       post.comments = (post.comments || 0) + 1;
+
+      addNotification(
+        "comment",
+        post.author,
+        "You commented on a post by " + post.author + "."
+      );
+
       savePosts();
       renderPosts();
 
@@ -438,6 +711,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (navigator.share) {
         await navigator.share(shareData);
         post.shares = (post.shares || 0) + 1;
+
+        addNotification(
+          "share",
+          post.author,
+          "You shared a post by " + post.author + "."
+        );
+
         savePosts();
         renderPosts();
       } else if (navigator.clipboard) {
@@ -446,6 +726,13 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         post.shares = (post.shares || 0) + 1;
+
+        addNotification(
+          "share",
+          post.author,
+          "You copied a post link from " + post.author + "."
+        );
+
         savePosts();
         renderPosts();
 
@@ -630,6 +917,12 @@ document.addEventListener("DOMContentLoaded", () => {
         name: name,
         addedAt: Date.now()
       });
+
+      addNotification(
+        "friend",
+        name,
+        "You accepted " + name + "'s friend request."
+      );
     }
 
     friendData.removedRequests =
@@ -689,6 +982,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!friendData.sentRequests.includes(name)) {
       friendData.sentRequests.push(name);
+
+      addNotification(
+        "friend",
+        name,
+        "You sent a friend request to " + name + "."
+      );
     }
 
     button.textContent = "Request Sent";
