@@ -1928,3 +1928,33 @@ textarea {
   font-weight: 700;
   margin-right: 3px;
 }
+/* FRENZO LIKE ANIMATION */
+
+.like-btn {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.like-btn:active {
+  transform: scale(0.88);
+}
+
+.like-btn.liked {
+  color: #ef476f;
+  font-weight: 700;
+}
+
+.like-btn.liked i {
+  animation: likePop 0.35s ease;
+}
+
+@keyframes likePop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
