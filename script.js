@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================
 
   const STORAGE_KEY = "frenzo-posts-v1";
+  const FRIENDS_KEY = "frenzo-friends-v1";
 
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = themeToggle?.querySelector("i");
@@ -50,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.classList.contains("dark") ? "light" : "dark"
     );
   });
-
 
   // ==========================
   // POST STORAGE
@@ -97,10 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (savedPosts) {
       posts = JSON.parse(savedPosts);
-
-      if (!Array.isArray(posts)) {
-        posts = [];
-      }
+      if (!Array.isArray(posts)) posts = [];
     } else {
       posts = getInitialPosts();
       savePosts();
@@ -108,7 +105,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (error) {
     posts = getInitialPosts();
   }
-
 
   // ==========================
   // RENDER POSTS
@@ -175,9 +171,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const likeStat = document.createElement("span");
       likeStat.innerHTML = '<i class="fa-solid fa-heart"></i> ';
+
       const likeCount = document.createElement("b");
       likeCount.className = "likeCount";
       likeCount.textContent = post.likes || 0;
+
       likeStat.append(likeCount, document.createTextNode(" likes"));
 
       const otherStats = document.createElement("span");
@@ -193,9 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const likeButton = document.createElement("button");
       likeButton.className = "action-btn like-btn";
 
-      if (post.liked) {
-        likeButton.classList.add("liked");
-      }
+      if (post.liked) likeButton.classList.add("liked");
 
       likeButton.innerHTML = post.liked
         ? '<i class="fa-solid fa-heart"></i> Liked'
@@ -220,7 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderPosts();
 
-
   // ==========================
   // LIKE SYSTEM
   // ==========================
@@ -230,7 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
 
     const card = button.closest(".post-card");
-    const post = posts.find((item) => item.id === card?.dataset.postId);
+    const post = posts.find(
+      (item) => item.id === card?.dataset.postId
+    );
 
     if (!post) return;
 
@@ -243,7 +240,6 @@ document.addEventListener("DOMContentLoaded", () => {
     savePosts();
     renderPosts();
   });
-
 
   // ==========================
   // IMAGE SELECT SYSTEM
@@ -321,7 +317,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-
   // ==========================
   // CREATE POST SYSTEM
   // ==========================
@@ -351,22 +346,16 @@ document.addEventListener("DOMContentLoaded", () => {
     posts.unshift(newPost);
     selectedImage = "";
 
-    if (photoInput) {
-      photoInput.value = "";
-    }
+    if (photoInput) photoInput.value = "";
 
     savePosts();
     renderPosts();
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    showPage("Home");
   }
 
   openPost?.addEventListener("click", createPost);
   createButton?.addEventListener("click", createPost);
-
 
   // ==========================
   // DELETE POST SYSTEM
@@ -388,9 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const confirmed = confirm("Do you want to delete this post?");
-
-    if (!confirmed) return;
+    if (!confirm("Do you want to delete this post?")) return;
 
     posts = posts.filter((item) => item.id !== postId);
 
@@ -399,7 +386,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     alert("Post deleted!");
   });
-
 
   // ==========================
   // COMMENT SYSTEM
@@ -410,7 +396,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
 
     const card = button.closest(".post-card");
-    const post = posts.find((item) => item.id === card?.dataset.postId);
+    const post = posts.find(
+      (item) => item.id === card?.dataset.postId
+    );
 
     if (!post) return;
 
@@ -425,7 +413,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-
   // ==========================
   // SHARE SYSTEM
   // ==========================
@@ -435,7 +422,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
 
     const card = button.closest(".post-card");
-    const post = posts.find((item) => item.id === card?.dataset.postId);
+    const post = posts.find(
+      (item) => item.id === card?.dataset.postId
+    );
 
     if (!post) return;
 
@@ -471,6 +460,259 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // ==========================
+  // FRIENDS STORAGE
+  // ==========================
+
+  const friendRequests = document.getElementById("friendRequests");
+  const suggestedFriends = document.getElementById("suggestedFriends");
+  const myFriends = document.getElementById("myFriends");
+  const friendSearch = document.getElementById("friendSearch");
+
+  const requestCount = document.getElementById("requestCount");
+  const myFriendCount = document.getElementById("myFriendCount");
+
+  let friendData = {
+    accepted: [],
+    removedRequests: [],
+    sentRequests: []
+  };
+
+  try {
+    const savedFriends = localStorage.getItem(FRIENDS_KEY);
+
+    if (savedFriends) {
+      const parsed = JSON.parse(savedFriends);
+
+      if (parsed && typeof parsed === "object") {
+        friendData = {
+          accepted: Array.isArray(parsed.accepted) ? parsed.accepted : [],
+          removedRequests: Array.isArray(parsed.removedRequests)
+            ? parsed.removedRequests : [],
+          sentRequests: Array.isArray(parsed.sentRequests)
+            ? parsed.sentRequests : []
+        };
+      }
+    }
+  } catch (error) {
+    console.log("Friends storage could not be loaded.");
+  }
+
+  function saveFriends() {
+    try {
+      localStorage.setItem(FRIENDS_KEY, JSON.stringify(friendData));
+    } catch (error) {
+      alert("Unable to save Friends data on this device.");
+    }
+  }
+
+  function getFriendName(card) {
+    return (
+      card?.dataset.name ||
+      card?.querySelector(".friend-info h3")?.textContent?.trim() ||
+      card?.querySelector(".friend-details h3")?.textContent?.trim() ||
+      card?.querySelector(".friend-name")?.textContent?.trim() ||
+      card?.querySelector("h3")?.textContent?.trim() ||
+      "Frenzo User"
+    );
+  }
+
+  function updateFriendCounts() {
+    if (requestCount) {
+      requestCount.textContent =
+        friendRequests?.querySelectorAll(".friend-card").length || 0;
+    }
+
+    if (myFriendCount) {
+      myFriendCount.textContent = friendData.accepted.length;
+    }
+  }
+
+  // ==========================
+  // RENDER MY FRIENDS
+  // ==========================
+
+  function renderMyFriends() {
+    if (!myFriends) return;
+
+    myFriends.innerHTML = "";
+
+    if (friendData.accepted.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "No friends yet. Start adding friends!";
+      myFriends.appendChild(empty);
+      updateFriendCounts();
+      return;
+    }
+
+    friendData.accepted.forEach((friend) => {
+      const card = document.createElement("div");
+      card.className = "friend-card";
+      card.dataset.name = friend.name;
+
+      const avatar = document.createElement("div");
+      avatar.className = "friend-avatar";
+      avatar.textContent = friend.name.charAt(0).toUpperCase();
+
+      const info = document.createElement("div");
+      info.className = "friend-info";
+
+      const name = document.createElement("h3");
+      name.textContent = friend.name;
+
+      const status = document.createElement("p");
+      status.textContent = "Your Friend";
+
+      info.append(name, status);
+
+      const label = document.createElement("span");
+      label.className = "friend-status";
+      label.textContent = "Friends";
+
+      card.append(avatar, info, label);
+      myFriends.appendChild(card);
+    });
+
+    updateFriendCounts();
+  }
+
+  // ==========================
+  // RESTORE FRIENDS DATA
+  // ==========================
+
+  friendRequests?.querySelectorAll(".friend-card").forEach((card) => {
+    const name = getFriendName(card);
+
+    if (friendData.removedRequests.includes(name)) {
+      card.remove();
+      return;
+    }
+
+    if (friendData.accepted.some((friend) => friend.name === name)) {
+      card.remove();
+    }
+  });
+
+  suggestedFriends?.querySelectorAll(".friend-card").forEach((card) => {
+    const name = getFriendName(card);
+    const button = card.querySelector(".friend-add");
+
+    if (
+      button &&
+      friendData.sentRequests.includes(name)
+    ) {
+      button.textContent = "Request Sent";
+      button.disabled = true;
+      button.classList.add("request-sent");
+    }
+  });
+
+  // ==========================
+  // ACCEPT FRIEND REQUEST
+  // ==========================
+
+  friendRequests?.addEventListener("click", (event) => {
+    const button = event.target.closest(".friend-accept");
+    if (!button) return;
+
+    const card = button.closest(".friend-card");
+    if (!card) return;
+
+    const name = getFriendName(card);
+
+    const alreadyAdded = friendData.accepted.some(
+      (friend) => friend.name === name
+    );
+
+    if (!alreadyAdded) {
+      friendData.accepted.push({
+        name: name,
+        addedAt: Date.now()
+      });
+    }
+
+    friendData.removedRequests =
+      friendData.removedRequests.filter((item) => item !== name);
+
+    card.remove();
+
+    saveFriends();
+    renderMyFriends();
+
+    alert(name + " is now your friend!");
+  });
+
+  // ==========================
+  // REMOVE FRIEND REQUEST
+  // ==========================
+
+  friendRequests?.addEventListener("click", (event) => {
+    const button = event.target.closest(".friend-remove");
+    if (!button) return;
+
+    const card = button.closest(".friend-card");
+    if (!card) return;
+
+    const name = getFriendName(card);
+
+    if (!friendData.removedRequests.includes(name)) {
+      friendData.removedRequests.push(name);
+    }
+
+    card.remove();
+
+    saveFriends();
+    updateFriendCounts();
+  });
+
+  // ==========================
+  // ADD FRIEND SYSTEM
+  // ==========================
+
+  suggestedFriends?.addEventListener("click", (event) => {
+    const button = event.target.closest(".friend-add");
+    if (!button) return;
+
+    const card = button.closest(".friend-card");
+    if (!card) return;
+
+    const name = getFriendName(card);
+
+    if (
+      friendData.accepted.some((friend) => friend.name === name)
+    ) {
+      button.textContent = "Friends";
+      button.disabled = true;
+      return;
+    }
+
+    if (!friendData.sentRequests.includes(name)) {
+      friendData.sentRequests.push(name);
+    }
+
+    button.textContent = "Request Sent";
+    button.disabled = true;
+    button.classList.add("request-sent");
+
+    saveFriends();
+  });
+
+  // ==========================
+  // FRIEND SEARCH
+  // ==========================
+
+  friendSearch?.addEventListener("input", () => {
+    const query = friendSearch.value.trim().toLowerCase();
+
+    document.querySelectorAll(".friend-card").forEach((card) => {
+      const name = getFriendName(card).toLowerCase();
+      card.hidden = !name.includes(query);
+    });
+  });
+
+  renderMyFriends();
+  updateFriendCounts();
 
   // ==========================
   // SEARCH
@@ -485,7 +727,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-
   // ==========================
   // MESSAGES
   // ==========================
@@ -495,33 +736,53 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("Frenzo Messenger is coming soon!");
     });
 
-
   // ==========================
-  // NAVIGATION
+  // PAGE NAVIGATION
   // ==========================
 
   const navItems = document.querySelectorAll(
     ".nav-item[data-page]"
   );
 
+  const pageIds = {
+    Home: "homePage",
+    Friends: "friendsPage",
+    Notifications: "notificationsPage",
+    Profile: "profilePage"
+  };
+
+  function showPage(pageName) {
+    const targetId = pageIds[pageName];
+    if (!targetId) return;
+
+    const targetPage = document.getElementById(targetId);
+    if (!targetPage) {
+      alert(pageName + " page could not be found.");
+      return;
+    }
+
+    document.querySelectorAll(".app-page").forEach((page) => {
+      page.hidden = page.id !== targetId;
+    });
+
+    navItems.forEach((nav) => {
+      nav.classList.toggle(
+        "active",
+        nav.dataset.page === pageName
+      );
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
   navItems.forEach((item) => {
     item.addEventListener("click", () => {
-      navItems.forEach((nav) => nav.classList.remove("active"));
-      item.classList.add("active");
-
-      const page = item.dataset.page;
-
-      if (page === "Home") {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      } else {
-        alert(page + " page is coming soon!");
-      }
+      showPage(item.dataset.page);
     });
   });
-
 
   // ==========================
   // FRENZO READY
