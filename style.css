@@ -1700,3 +1700,55 @@ body.dark .notification-card {
 body.dark .profile-main-card {
   box-shadow: 0 8px 25px rgba(0, 0, 0, .16);
 }
+/* ==========================
+   FRENZO PREMIUM BOTTOM NAV
+========================== */
+
+.bottom-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 28px rgba(35, 25, 90, .07);
+  backdrop-filter: blur(18px);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.nav-item {
+  border-radius: 15px;
+  min-width: 48px;
+  transition: all .2s ease;
+}
+
+.nav-item i {
+  font-size: 19px;
+  transition: transform .2s ease;
+}
+
+.nav-item span {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.nav-item.active {
+  color: var(--primary);
+  background: rgba(115, 87, 245, .09);
+}
+
+.nav-item.active i {
+  transform: translateY(-2px);
+}
+
+.create-nav {
+  color: white;
+  background: linear-gradient(135deg, #7357f5, #a78bff);
+  box-shadow: 0 5px 15px rgba(115, 87, 245, .3);
+}
+
+.create-nav.active {
+  color: white;
+  background: linear-gradient(135deg, #6448e8, #a78bff);
+}
+
+body.dark .bottom-nav {
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, .25);
+}
