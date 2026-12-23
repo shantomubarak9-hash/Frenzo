@@ -707,3 +707,167 @@ input {
     border-radius: 18px 18px 0 0;
   }
 }
+
+/* ==========================
+   FRENZO NOTIFICATIONS
+========================== */
+
+.notification-toolbar {
+  margin: 25px 18px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification-toolbar h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.notification-toolbar p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+#markAllRead {
+  background: var(--input);
+  color: var(--primary);
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notification-filters {
+  display: flex;
+  gap: 9px;
+  margin: 0 18px 18px;
+}
+
+.notification-filter {
+  padding: 9px 19px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notification-filter.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+#notificationsList {
+  margin: 0 15px;
+}
+
+.notification-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 11px;
+  border-radius: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.notification-card.unread {
+  background: var(--input);
+  border-left: 3px solid var(--primary);
+}
+
+.notification-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7357f5, #b18cff);
+  color: white;
+  font-size: 18px;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-content p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.notification-content small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.notification-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.notification-empty {
+  text-align: center;
+  padding: 45px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.notification-empty-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  border-radius: 22px;
+  background: var(--input);
+  color: var(--primary);
+  font-size: 25px;
+}
+
+.notification-empty h3 {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.notification-empty p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.clear-notifications {
+  display: block;
+  margin: 20px auto 30px;
+  padding: 11px 17px;
+  border-radius: 12px;
+  background: var(--input);
+  color: #e35b75;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#markAllRead:active,
+.clear-notifications:active,
+.notification-filter:active {
+  transform: scale(.97);
+}
