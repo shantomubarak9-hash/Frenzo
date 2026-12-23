@@ -1442,3 +1442,91 @@ input {
 .avatar-four {
   background: linear-gradient(135deg, #ffbf54, #ff775d);
 }
+
+/* ==========================
+   FRENZO PREMIUM POST CARDS
+========================== */
+
+.post-card {
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 17px;
+  border: 1px solid var(--border);
+  box-shadow: 0 7px 24px rgba(35, 25, 90, .055);
+}
+
+.post-header {
+  margin-bottom: 13px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 16px;
+}
+
+.post-user h3 {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.post-user p {
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.more-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--input);
+}
+
+.post-caption {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 12px 0 16px;
+}
+
+.user-post-image {
+  max-height: 390px;
+  border-radius: 17px;
+  object-fit: cover;
+}
+
+.post-stats {
+  padding: 15px 2px;
+  font-size: 11px;
+}
+
+.post-actions {
+  padding-top: 12px;
+}
+
+.action-btn {
+  justify-content: center;
+  flex: 1;
+  padding: 10px 5px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background .2s;
+}
+
+.action-btn:active {
+  background: var(--input);
+}
+
+.action-btn i {
+  font-size: 16px;
+}
+
+.like-btn.liked {
+  color: #f0527c;
+}
+
+/* DARK MODE POST SHADOW */
+
+body.dark .post-card {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .16);
+}
