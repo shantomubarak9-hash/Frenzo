@@ -1,6 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-alert("Frenzo JavaScript is Working!");
+
   // ==========================
   // FRENZO SETTINGS
   // ==========================
