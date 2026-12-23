@@ -779,21 +779,30 @@ if (Array.isArray(post.commentList) && post.commentList.length > 0) {
     if (!post) return;
 
     const comment = prompt("Write your comment:");
+if (comment && comment.trim()) {
 
-    if (comment && comment.trim()) {
-      post.comments = (post.comments || 0) + 1;
+  if (!Array.isArray(post.commentList)) {
+    post.commentList = [];
+  }
 
-      addNotification(
-        "comment",
-        post.author,
-        "You commented on a post by " + post.author + "."
-      );
+  post.commentList.push({
+    name: profileData.name || "You",
+    text: comment.trim(),
+    createdAt: Date.now()
+  });
 
-      savePosts();
-      renderPosts();
+  post.comments = post.commentList.length;
 
-      alert("Comment count updated. Full comments will be added later.");
-    }
+  addNotification(
+    "comment",
+    post.author,
+    "You commented on a post by " + post.author + "."
+  );
+
+  savePosts();
+  renderPosts();
+}
+   
   });
 
   // ==========================
