@@ -1579,3 +1579,58 @@ body.dark .post-card {
   background: linear-gradient(120deg, #6448e8, #a78bff);
   box-shadow: 0 8px 20px rgba(115, 87, 245, .22);
 }
+/* ==========================
+   FRENZO PREMIUM NOTIFICATIONS
+========================== */
+
+.notification-card {
+  padding: 16px;
+  margin-bottom: 13px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(35, 25, 90, .045);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.notification-card:active {
+  transform: scale(.985);
+}
+
+.notification-card.unread {
+  background: var(--input);
+  border-color: rgba(115, 87, 245, .22);
+}
+
+.notification-card i {
+  font-size: 19px;
+}
+
+.notification-card p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notification-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.notification-actions button {
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notification-card.unread::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+body.dark .notification-card {
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .15);
+}
