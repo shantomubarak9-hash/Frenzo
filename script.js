@@ -1380,12 +1380,16 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const pageIds = {
-    Home: "homePage",
-    Friends: "friendsPage",
-    Notifications: "notificationsPage",
-    Profile: "profilePage"
-  };
+  Home: "homePage",
+  Friends: "friendsPage",
+  Create: "createPage",
+  Notifications: "notificationsPage",
+  Profile: "profilePage"
+};
 
+function showPage(pageName) {
+  const targetId = pageIds[pageName];
+  if (!targetId) return;
   function showPage(pageName) {
     const targetId = pageIds[pageName];
     if (!targetId) return;
