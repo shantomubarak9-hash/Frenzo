@@ -1349,18 +1349,165 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProfile();
 
 
+
   // ==========================
-  // SEARCH
+  // FRENZO SEARCH SYSTEM
   // ==========================
 
-  document.getElementById("searchButton")
-    ?.addEventListener("click", () => {
-      const query = prompt("Search Frenzo:");
+  const searchButton = document.getElementById("searchButton");
+  const globalSearchInput = document.getElementById("globalSearchInput");
+  const clearGlobalSearch = document.getElementById("clearGlobalSearch");
+  const clearSearchHistory = document.getElementById("clearSearchHistory");
+  const recentSearches = document.getElementById("recentSearches");
+  const globalSearchResults = document.getElementById("globalSearchResults");
 
-      if (query && query.trim()) {
-        alert("Search feature will connect to the database soon.");
+  const SEARCH_HISTORY_KEY = "frenzo-search-history-v1";
+
+  let searchHistory = JSON.parse(
+    localStorage.getItem(SEARCH_HISTORY_KEY) || "[]"
+  );
+
+  function openSearchPage() {
+    showPage("Search");
+    globalSearchInput?.focus();
+    renderRecentSearches();
+  }
+
+  searchButton?.addEventListener("click", openSearchPage);
+
+  function renderRecentSearches() {
+    if (!recentSearches) return;
+
+    recentSearches.innerHTML = "";
+
+    if (!searchHistory.length) {
+      recentSearches.innerHTML =
+        '<p class="search-empty">Your recent searches will appear here.</p>';
+      return;
+    }
+
+    searchHistory.forEach(term => {
+      const item = document.createElement("button");
+      item.className = "recent-search-item";
+      item.type = "button";
+      item.innerHTML = '<i class="fa-solid fa-clock-rotate-left"></i>';
+
+      const label = document.createElement("span");
+      label.textContent = term;
+      item.appendChild(label);
+
+      item.addEventListener("click", () => {
+        globalSearchInput.value = term;
+        performGlobalSearch(term);
+      });
+
+      recentSearches.appendChild(item);
+    });
+  }
+
+  function getSearchUsers() {
+    const users = [];
+
+    document.querySelectorAll(".friend-card").forEach(card => {
+      const name = card.querySelector("h3, h4, .friend-name");
+      const username = card.querySelector(".username");
+
+      if (name) {
+        users.push({
+          name: name.textContent.trim(),
+          username: username?.textContent.trim() || "",
+          letter: name.textContent.trim().charAt(0).toUpperCase()
+        });
       }
     });
+
+    return users;
+  }
+
+  function performGlobalSearch(query) {
+    if (!globalSearchResults) return;
+
+    const searchTerm = query.trim().toLowerCase();
+
+    globalSearchResults.innerHTML = "";
+
+    if (!searchTerm) {
+      globalSearchResults.innerHTML =
+        '<p class="search-empty">Search for someone on Frenzo.</p>';
+      return;
+    }
+
+    const users = getSearchUsers();
+
+    const matches = users.filter(user =>
+      user.name.toLowerCase().includes(searchTerm) ||
+      user.username.toLowerCase().includes(searchTerm)
+    );
+
+    if (!matches.length) {
+      globalSearchResults.innerHTML =
+        '<p class="search-empty">No matching people found.</p>';
+      return;
+    }
+
+    matches.forEach(user => {
+      const card = document.createElement("div");
+      card.className = "search-result-card";
+
+      const avatar = document.createElement("div");
+      avatar.className = "search-result-avatar";
+      avatar.textContent = user.letter;
+
+      const info = document.createElement("div");
+      info.className = "search-result-info";
+
+      const name = document.createElement("h4");
+      name.textContent = user.name;
+
+      const username = document.createElement("p");
+      username.textContent = user.username || "Frenzo member";
+
+      info.appendChild(name);
+      info.appendChild(username);
+
+      card.appendChild(avatar);
+      card.appendChild(info);
+
+      globalSearchResults.appendChild(card);
+    });
+
+    if (!searchHistory.includes(query.trim())) {
+      searchHistory.unshift(query.trim());
+      searchHistory = searchHistory.slice(0, 8);
+
+      localStorage.setItem(
+        SEARCH_HISTORY_KEY,
+        JSON.stringify(searchHistory)
+      );
+
+      renderRecentSearches();
+    }
+  }
+
+  globalSearchInput?.addEventListener("input", () => {
+    performGlobalSearch(globalSearchInput.value);
+  });
+
+  clearGlobalSearch?.addEventListener("click", () => {
+    globalSearchInput.value = "";
+    globalSearchResults.innerHTML =
+      '<p class="search-empty">Search for someone on Frenzo.</p>';
+    globalSearchInput.focus();
+  });
+
+  clearSearchHistory?.addEventListener("click", () => {
+    searchHistory = [];
+    localStorage.removeItem(SEARCH_HISTORY_KEY);
+    renderRecentSearches();
+  });
+
+  renderRecentSearches();
+
 
   // ==========================
   // MESSAGES
