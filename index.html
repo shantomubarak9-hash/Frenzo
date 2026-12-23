@@ -258,13 +258,55 @@
 
     </section>
 
-    <!-- OTHER PAGES -->
-    <section id="notificationsPage" class="app-page" hidden>
-      <div class="friends-heading">
-        <h1>Notifications<span>.</span></h1>
-        <p>Your latest updates will appear here.</p>
+    
+<!-- NOTIFICATIONS PAGE -->
+<section id="notificationsPage" class="app-page" hidden>
+
+  <div class="friends-heading">
+    <p class="welcome-small">STAY CONNECTED</p>
+    <h1>Notifications<span>.</span></h1>
+    <p>All your updates, activities and interactions.</p>
+  </div>
+
+  <div class="notification-toolbar">
+    <div>
+      <h2>Recent Activity</h2>
+      <p id="notificationSummary">You're all caught up.</p>
+    </div>
+
+    <button id="markAllRead">
+      Mark all read
+    </button>
+  </div>
+
+  <div class="notification-filters">
+    <button class="notification-filter active" data-filter="all">
+      All
+    </button>
+    <button class="notification-filter" data-filter="unread">
+      Unread
+    </button>
+  </div>
+
+  <div id="notificationsList">
+
+    <div class="notification-empty">
+      <div class="notification-empty-icon">
+        <i class="fa-regular fa-bell"></i>
       </div>
-    </section>
+      <h3>No notifications yet</h3>
+      <p>When someone interacts with you, updates will appear here.</p>
+    </div>
+
+  </div>
+
+  <button id="clearNotifications" class="clear-notifications">
+    <i class="fa-regular fa-trash-can"></i>
+    Clear all notifications
+  </button>
+
+</section>
+
 
     <section id="profilePage" class="app-page" hidden>
       <div class="friends-heading">
