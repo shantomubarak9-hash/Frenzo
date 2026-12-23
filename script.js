@@ -1010,8 +1010,260 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  renderMyFriends();
-  updateFriendCounts();
+  
+  // ==========================
+  // FRENZO PROFILE SYSTEM
+  // ==========================
+
+  const PROFILE_KEY = "frenzo-profile-v1";
+
+  const profileName = document.getElementById("profileName");
+  const profileUsername = document.getElementById("profileUsername");
+  const profileBio = document.getElementById("profileBio");
+
+  const profilePhotoInput = document.getElementById("profilePhotoInput");
+  const coverPhotoInput = document.getElementById("coverPhotoInput");
+
+  const profilePhotoPreview = document.getElementById("profilePhotoPreview");
+  const profileCoverPreview = document.getElementById("profileCoverPreview");
+  const profileAvatarLetter = document.getElementById("profileAvatarLetter");
+
+  const editProfileButton = document.getElementById("editProfileButton");
+  const profilePostCount = document.getElementById("profilePostCount");
+  const profileFriendCount = document.getElementById("profileFriendCount");
+  const profilePosts = document.getElementById("profilePosts");
+
+  let profileData = {
+    name: "Frenzo User",
+    username: "frenzouser",
+    bio: "Welcome to my Frenzo profile!",
+    photo: "",
+    cover: ""
+  };
+
+  try {
+    const savedProfile = localStorage.getItem(PROFILE_KEY);
+
+    if (savedProfile) {
+      const parsed = JSON.parse(savedProfile);
+
+      if (parsed && typeof parsed === "object") {
+        profileData = { ...profileData, ...parsed };
+      }
+    }
+  } catch (error) {
+    console.log("Profile data could not be loaded.");
+  }
+
+  function saveProfile() {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+    } catch (error) {
+      alert("Unable to save profile. Try a smaller image.");
+    }
+  }
+
+  function renderProfile() {
+    if (profileName) {
+      profileName.textContent = profileData.name;
+    }
+
+    if (profileUsername) {
+      profileUsername.textContent = "@" + profileData.username;
+    }
+
+    if (profileBio) {
+      profileBio.textContent = profileData.bio;
+    }
+
+    if (profilePhotoPreview && profileAvatarLetter) {
+      if (profileData.photo) {
+        profilePhotoPreview.src = profileData.photo;
+        profilePhotoPreview.style.display = "block";
+        profileAvatarLetter.style.display = "none";
+      } else {
+        profilePhotoPreview.removeAttribute("src");
+        profilePhotoPreview.style.display = "none";
+        profileAvatarLetter.style.display = "block";
+        profileAvatarLetter.textContent =
+          (profileData.name || "F").charAt(0).toUpperCase();
+      }
+    }
+
+    if (profileCoverPreview) {
+      if (profileData.cover) {
+        profileCoverPreview.src = profileData.cover;
+        profileCoverPreview.style.display = "block";
+      } else {
+        profileCoverPreview.removeAttribute("src");
+        profileCoverPreview.style.display = "none";
+      }
+    }
+
+    if (profilePostCount) {
+      profilePostCount.textContent =
+        posts.filter((post) => post.author === "You").length;
+    }
+
+    if (profileFriendCount) {
+      profileFriendCount.textContent = friendData.accepted.length;
+    }
+
+    renderProfilePosts();
+  }
+
+  // EDIT PROFILE
+
+  editProfileButton?.addEventListener("click", () => {
+    const newName = prompt("Enter your display name:", profileData.name);
+    if (newName === null) return;
+
+    if (!newName.trim()) {
+      alert("Name cannot be empty.");
+      return;
+    }
+
+    const newUsername = prompt(
+      "Enter username (3–20 letters, numbers or _):",
+      profileData.username
+    );
+
+    if (newUsername === null) return;
+
+    const cleanUsername = newUsername
+      .trim()
+      .toLowerCase()
+      .replace(/^@/, "");
+
+    if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+      alert("Invalid username. Use 3–20 letters, numbers or underscores.");
+      return;
+    }
+
+    const newBio = prompt("Write your bio:", profileData.bio);
+    if (newBio === null) return;
+
+    profileData.name = newName.trim();
+    profileData.username = cleanUsername;
+    profileData.bio = newBio.trim().slice(0, 160);
+
+    saveProfile();
+    renderProfile();
+
+    alert("Profile updated successfully!");
+  });
+
+  // PROFILE PHOTO UPLOAD
+
+  profilePhotoInput?.addEventListener("change", async () => {
+    const file = profilePhotoInput.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      profilePhotoInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image must be smaller than 5 MB.");
+      profilePhotoInput.value = "";
+      return;
+    }
+
+    try {
+      profileData.photo = await compressImage(file);
+      saveProfile();
+      renderProfile();
+      alert("Profile photo updated!");
+    } catch (error) {
+      alert("Unable to load profile photo.");
+    }
+
+    profilePhotoInput.value = "";
+  });
+
+  // COVER PHOTO UPLOAD
+
+  coverPhotoInput?.addEventListener("change", async () => {
+    const file = coverPhotoInput.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image.");
+      coverPhotoInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image must be smaller than 5 MB.");
+      coverPhotoInput.value = "";
+      return;
+    }
+
+    try {
+      profileData.cover = await compressImage(file);
+      saveProfile();
+      renderProfile();
+      alert("Cover photo updated!");
+    } catch (error) {
+      alert("Unable to load cover photo.");
+    }
+
+    coverPhotoInput.value = "";
+  });
+
+  // MY POSTS
+
+  function renderProfilePosts() {
+    if (!profilePosts) return;
+
+    profilePosts.innerHTML = "";
+
+    const myPosts = posts.filter(
+      (post) => post.author === "You"
+    );
+
+    if (myPosts.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "profile-empty";
+      empty.textContent = "You haven't created any posts yet.";
+      profilePosts.appendChild(empty);
+      return;
+    }
+
+    myPosts.forEach((post) => {
+      const card = document.createElement("article");
+      card.className = "post-card";
+
+      if (post.caption) {
+        const caption = document.createElement("p");
+        caption.className = "post-caption";
+        caption.textContent = post.caption;
+        card.appendChild(caption);
+      }
+
+      if (post.image) {
+        const image = document.createElement("img");
+        image.src = post.image;
+        image.className = "user-post-image";
+        image.alt = "My post image";
+        card.appendChild(image);
+      }
+
+      const date = document.createElement("p");
+      date.className = "profile-post-date";
+      date.textContent = post.createdAt
+        ? new Date(post.createdAt).toLocaleDateString()
+        : "Frenzo Post";
+
+      card.appendChild(date);
+      profilePosts.appendChild(card);
+    });
+  }
+
+  renderProfile();
+
 
   // ==========================
   // SEARCH
