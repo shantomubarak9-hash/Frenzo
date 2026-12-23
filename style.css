@@ -42,13 +42,20 @@ button {
   cursor: pointer;
 }
 
+input {
+  font-family: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .app {
   max-width: 600px;
   min-height: 100vh;
   margin: auto;
   padding-bottom: 100px;
   background: var(--bg);
-  transition: background .25s;
 }
 
 /* HEADER */
@@ -64,7 +71,6 @@ button {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--border);
-  transition: background .25s;
 }
 
 .brand {
@@ -100,11 +106,6 @@ button {
   background: var(--input);
   color: var(--text);
   font-size: 15px;
-  transition: .2s;
-}
-
-.icon-btn:active {
-  transform: scale(.92);
 }
 
 .theme-toggle {
@@ -163,10 +164,11 @@ button {
   transform: rotate(-15deg);
 }
 
-/* SECTION */
+/* SECTIONS */
 
 .stories-section,
-.feed-section {
+.feed-section,
+.friends-section {
   margin: 25px 15px;
 }
 
@@ -298,7 +300,6 @@ button {
   margin-bottom: 20px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  transition: background .25s;
 }
 
 .post-header {
@@ -440,6 +441,172 @@ button {
   color: #f0527c;
 }
 
+/* ==========================
+   FRIENDS PAGE DESIGN
+========================== */
+
+.friends-heading {
+  margin: 25px 18px 22px;
+  padding: 25px 21px;
+  border-radius: 23px;
+  color: white;
+  background: linear-gradient(125deg, #241750, #7357f5 65%, #3999e8);
+  position: relative;
+  overflow: hidden;
+}
+
+.friends-heading::after {
+  content: "\f0c0";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 15px;
+  top: 22px;
+  font-size: 75px;
+  opacity: .13;
+}
+
+.friends-heading .welcome-small {
+  margin-bottom: 10px;
+}
+
+.friends-heading h1 {
+  font-size: 31px;
+  letter-spacing: -1px;
+}
+
+.friends-heading h1 span {
+  color: #d7c9ff;
+}
+
+.friends-heading > p:last-child {
+  font-size: 11px;
+  opacity: .85;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.friends-search {
+  margin: 0 18px 28px;
+  padding: 0 15px;
+  height: 49px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: var(--shadow);
+  color: var(--primary);
+}
+
+.friends-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.friends-search input::placeholder {
+  color: var(--muted);
+}
+
+.friends-section {
+  margin-top: 25px;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: transform .2s, background .2s;
+}
+
+.friend-card:active {
+  transform: scale(.98);
+}
+
+.friend-avatar {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.friend-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-info h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.friend-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-add,
+.friend-accept,
+.friend-remove {
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.friend-add,
+.friend-accept {
+  background: linear-gradient(120deg, #7357f5, #9b7bff);
+  color: white;
+}
+
+.friend-remove {
+  background: var(--input);
+  color: var(--text);
+}
+
+.friend-add:active,
+.friend-accept:active,
+.friend-remove:active {
+  transform: scale(.95);
+}
+
+.empty-friends {
+  padding: 22px 15px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
 /* BOTTOM NAV */
 
 .bottom-nav {
@@ -458,7 +625,6 @@ button {
   z-index: 20;
   padding: 5px 8px;
   padding-bottom: max(5px, env(safe-area-inset-bottom));
-  transition: background .25s;
 }
 
 .nav-item {
@@ -518,6 +684,17 @@ button {
 
   .header-actions {
     gap: 5px;
+  }
+
+  .friend-card {
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .friend-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
   }
 }
 
