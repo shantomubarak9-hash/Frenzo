@@ -2,11 +2,25 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================
-  // FRENZO THEME SYSTEM
+  // FRENZO SETTINGS
   // ==========================
+
+  const STORAGE_KEY = "frenzo-posts-v1";
 
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = themeToggle?.querySelector("i");
+
+  const postsContainer = document.getElementById("postsContainer");
+  const openPost = document.getElementById("openPost");
+  const createButton = document.getElementById("createButton");
+  const photoButton = document.getElementById("photoButton");
+  const photoInput = document.getElementById("photoInput");
+
+  let selectedImage = "";
+
+  // ==========================
+  // THEME SYSTEM
+  // ==========================
 
   function applyTheme(theme) {
     document.body.classList.toggle("dark", theme === "dark");
@@ -29,75 +43,266 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("frenzo-theme", theme);
   }
 
-  const savedTheme = localStorage.getItem("frenzo-theme") || "light";
-  applyTheme(savedTheme);
+  applyTheme(localStorage.getItem("frenzo-theme") || "light");
 
   themeToggle?.addEventListener("click", () => {
-    const darkMode = document.body.classList.contains("dark");
-    applyTheme(darkMode ? "light" : "dark");
+    applyTheme(
+      document.body.classList.contains("dark") ? "light" : "dark"
+    );
   });
+
+
+  // ==========================
+  // POST STORAGE
+  // ==========================
+
+  function savePosts() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    } catch (error) {
+      alert("Storage is full. Try removing some old posts.");
+    }
+  }
+
+  function getText(element, selector) {
+    return element.querySelector(selector)?.textContent?.trim() || "";
+  }
+
+  function getInitialPosts() {
+    if (!postsContainer) return [];
+
+    return Array.from(
+      postsContainer.querySelectorAll(".post-card")
+    ).map((card) => ({
+      id: "post-" + Date.now() + "-" + Math.random(),
+      author: getText(card, ".post-user h3") || "Frenzo User",
+      caption: getText(card, ".post-caption"),
+      image: card.querySelector(".user-post-image")?.src || "",
+      likes: Number(
+        getText(card, ".likeCount") ||
+        getText(card, ".post-stats b") ||
+        0
+      ),
+      liked: card.querySelector(".like-btn")?.classList.contains("liked") || false,
+      comments: 0,
+      shares: 0,
+      createdAt: Date.now()
+    }));
+  }
+
+  let posts = [];
+
+  try {
+    const savedPosts = localStorage.getItem(STORAGE_KEY);
+
+    if (savedPosts) {
+      posts = JSON.parse(savedPosts);
+
+      if (!Array.isArray(posts)) {
+        posts = [];
+      }
+    } else {
+      posts = getInitialPosts();
+      savePosts();
+    }
+  } catch (error) {
+    posts = getInitialPosts();
+  }
+
+
+  // ==========================
+  // RENDER POSTS
+  // ==========================
+
+  function renderPosts() {
+    if (!postsContainer) return;
+
+    postsContainer.innerHTML = "";
+
+    posts.forEach((post) => {
+      const card = document.createElement("article");
+      card.className = "post-card";
+      card.dataset.postId = post.id;
+
+      const header = document.createElement("div");
+      header.className = "post-header";
+
+      const user = document.createElement("div");
+      user.className = "post-user";
+
+      const avatar = document.createElement("div");
+      avatar.className = "user-avatar";
+      avatar.textContent = post.author === "You" ? "F" : "U";
+      avatar.style.background =
+        "linear-gradient(135deg,#7357f5,#b18cff)";
+
+      const userInfo = document.createElement("div");
+
+      const name = document.createElement("h3");
+      name.textContent = post.author || "You";
+
+      const time = document.createElement("p");
+      time.textContent = "Frenzo Post · 🌍";
+
+      userInfo.append(name, time);
+      user.append(avatar, userInfo);
+
+      const more = document.createElement("button");
+      more.className = "more-btn";
+      more.setAttribute("aria-label", "Delete post");
+      more.innerHTML = '<i class="fa-solid fa-ellipsis"></i>';
+
+      header.append(user, more);
+      card.appendChild(header);
+
+      if (post.caption) {
+        const caption = document.createElement("p");
+        caption.className = "post-caption";
+        caption.textContent = post.caption;
+        card.appendChild(caption);
+      }
+
+      if (post.image) {
+        const image = document.createElement("img");
+        image.src = post.image;
+        image.className = "user-post-image";
+        image.alt = "Post image";
+        card.appendChild(image);
+      }
+
+      const stats = document.createElement("div");
+      stats.className = "post-stats";
+
+      const likeStat = document.createElement("span");
+      likeStat.innerHTML = '<i class="fa-solid fa-heart"></i> ';
+      const likeCount = document.createElement("b");
+      likeCount.className = "likeCount";
+      likeCount.textContent = post.likes || 0;
+      likeStat.append(likeCount, document.createTextNode(" likes"));
+
+      const otherStats = document.createElement("span");
+      otherStats.textContent =
+        `${post.comments || 0} comments · ${post.shares || 0} shares`;
+
+      stats.append(likeStat, otherStats);
+      card.appendChild(stats);
+
+      const actions = document.createElement("div");
+      actions.className = "post-actions";
+
+      const likeButton = document.createElement("button");
+      likeButton.className = "action-btn like-btn";
+
+      if (post.liked) {
+        likeButton.classList.add("liked");
+      }
+
+      likeButton.innerHTML = post.liked
+        ? '<i class="fa-solid fa-heart"></i> Liked'
+        : '<i class="fa-regular fa-heart"></i> Like';
+
+      const commentButton = document.createElement("button");
+      commentButton.className = "action-btn comment-btn";
+      commentButton.innerHTML =
+        '<i class="fa-regular fa-comment"></i> Comment';
+
+      const shareButton = document.createElement("button");
+      shareButton.className = "action-btn share-btn";
+      shareButton.innerHTML =
+        '<i class="fa-solid fa-share"></i> Share';
+
+      actions.append(likeButton, commentButton, shareButton);
+      card.appendChild(actions);
+
+      postsContainer.appendChild(card);
+    });
+  }
+
+  renderPosts();
 
 
   // ==========================
   // LIKE SYSTEM
   // ==========================
 
-  function setupLike(button) {
-    button.addEventListener("click", () => {
-      const card = button.closest(".post-card");
-      if (!card) return;
+  postsContainer?.addEventListener("click", (event) => {
+    const button = event.target.closest(".like-btn");
+    if (!button) return;
 
-      const countElement = card.querySelector(".likeCount");
-      const stats = card.querySelector(".post-stats span");
+    const card = button.closest(".post-card");
+    const post = posts.find((item) => item.id === card?.dataset.postId);
 
-      let count = Number(
-        countElement?.textContent || "0"
-      );
+    if (!post) return;
 
-      const liked = button.classList.toggle("liked");
+    post.liked = !post.liked;
+    post.likes = Math.max(
+      0,
+      (Number(post.likes) || 0) + (post.liked ? 1 : -1)
+    );
 
-      count = liked ? count + 1 : Math.max(0, count - 1);
-
-      if (countElement) {
-        countElement.textContent = count;
-      } else if (stats) {
-        stats.innerHTML =
-          `<i class="fa-solid fa-heart"></i> ${count} likes`;
-      }
-
-      button.innerHTML = liked
-        ? '<i class="fa-solid fa-heart"></i> Liked'
-        : '<i class="fa-regular fa-heart"></i> Like';
-    });
-  }
-
-  document.querySelectorAll(".like-btn").forEach(setupLike);
+    savePosts();
+    renderPosts();
+  });
 
 
   // ==========================
-  // CREATE POST SYSTEM
+  // IMAGE SELECT SYSTEM
   // ==========================
-
-  const postsContainer = document.getElementById("postsContainer");
-  const openPost = document.getElementById("openPost");
-  const createButton = document.getElementById("createButton");
-
-  const photoButton = document.getElementById("photoButton");
-  const photoInput = document.getElementById("photoInput");
-
-  let selectedImage = "";
 
   photoButton?.addEventListener("click", () => {
     photoInput?.click();
   });
 
-  photoInput?.addEventListener("change", () => {
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const image = new Image();
+
+        image.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = 1200;
+
+          let width = image.width;
+          let height = image.height;
+
+          if (width > maxSize || height > maxSize) {
+            const ratio = Math.min(
+              maxSize / width,
+              maxSize / height
+            );
+
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const context = canvas.getContext("2d");
+          context.drawImage(image, 0, 0, width, height);
+
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        };
+
+        image.onerror = reject;
+        image.src = reader.result;
+      };
+
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  photoInput?.addEventListener("change", async () => {
     const file = photoInput.files?.[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
       alert("Please select an image.");
+      photoInput.value = "";
       return;
     }
 
@@ -107,19 +312,21 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (selectedImage) {
-      URL.revokeObjectURL(selectedImage);
+    try {
+      selectedImage = await compressImage(file);
+      alert("Photo selected! Now create your post.");
+    } catch (error) {
+      alert("Unable to load this image.");
+      selectedImage = "";
     }
-
-    selectedImage = URL.createObjectURL(file);
-
-    alert("Photo selected! Now tap Create to make your post.");
   });
 
 
-  function createPost() {
-    if (!postsContainer) return;
+  // ==========================
+  // CREATE POST SYSTEM
+  // ==========================
 
+  function createPost() {
     const message = prompt("What's happening today?");
 
     if (message === null) return;
@@ -129,81 +336,31 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const post = document.createElement("article");
-    post.className = "post-card";
+    const newPost = {
+      id: "post-" + Date.now() + "-" + Math.random(),
+      author: "You",
+      caption: message.trim(),
+      image: selectedImage,
+      likes: 0,
+      liked: false,
+      comments: 0,
+      shares: 0,
+      createdAt: Date.now()
+    };
 
-    const header = document.createElement("div");
-    header.className = "post-header";
+    posts.unshift(newPost);
+    selectedImage = "";
 
-    header.innerHTML = `
-      <div class="post-user">
-        <div class="user-avatar"
-          style="background:linear-gradient(135deg,#7357f5,#b18cff)">
-          F
-        </div>
-        <div>
-          <h3>You</h3>
-          <p>Just now · <i class="fa-solid fa-earth-americas"></i></p>
-        </div>
-      </div>
-      <button class="more-btn" aria-label="More options">
-        <i class="fa-solid fa-ellipsis"></i>
-      </button>
-    `;
-
-    post.appendChild(header);
-
-    if (message.trim()) {
-      const caption = document.createElement("p");
-      caption.className = "post-caption";
-      caption.textContent = message.trim();
-      post.appendChild(caption);
-    }
-
-    if (selectedImage) {
-      const image = document.createElement("img");
-      image.src = selectedImage;
-      image.className = "user-post-image";
-      image.alt = "Post image";
-      post.appendChild(image);
-
-      selectedImage = "";
+    if (photoInput) {
       photoInput.value = "";
     }
 
-    const stats = document.createElement("div");
-    stats.className = "post-stats";
-    stats.innerHTML = `
-      <span><i class="fa-solid fa-heart"></i>
-      <b class="likeCount">0</b> likes</span>
-      <span>0 comments · 0 shares</span>
-    `;
+    savePosts();
+    renderPosts();
 
-    post.appendChild(stats);
-
-    const actions = document.createElement("div");
-    actions.className = "post-actions";
-
-    actions.innerHTML = `
-      <button class="action-btn like-btn">
-        <i class="fa-regular fa-heart"></i> Like
-      </button>
-      <button class="action-btn comment-btn">
-        <i class="fa-regular fa-comment"></i> Comment
-      </button>
-      <button class="action-btn share-btn">
-        <i class="fa-solid fa-share"></i> Share
-      </button>
-    `;
-
-    post.appendChild(actions);
-
-    setupLike(post.querySelector(".like-btn"));
-    postsContainer.prepend(post);
-
-    post.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
     });
   }
 
@@ -212,19 +369,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // ==========================
+  // DELETE POST SYSTEM
+  // ==========================
+
+  postsContainer?.addEventListener("click", (event) => {
+    const button = event.target.closest(".more-btn");
+    if (!button) return;
+
+    const card = button.closest(".post-card");
+    const postId = card?.dataset.postId;
+
+    if (!postId) return;
+
+    const post = posts.find((item) => item.id === postId);
+
+    if (!post || post.author !== "You") {
+      alert("You can only delete your own posts.");
+      return;
+    }
+
+    const confirmed = confirm("Do you want to delete this post?");
+
+    if (!confirmed) return;
+
+    posts = posts.filter((item) => item.id !== postId);
+
+    savePosts();
+    renderPosts();
+
+    alert("Post deleted!");
+  });
+
+
+  // ==========================
   // COMMENT SYSTEM
   // ==========================
 
-  document.addEventListener("click", (event) => {
+  postsContainer?.addEventListener("click", (event) => {
     const button = event.target.closest(".comment-btn");
-
     if (!button) return;
+
+    const card = button.closest(".post-card");
+    const post = posts.find((item) => item.id === card?.dataset.postId);
+
+    if (!post) return;
 
     const comment = prompt("Write your comment:");
 
     if (comment && comment.trim()) {
-      alert("Comment preview: " + comment.trim() +
-        "\n\nReal comments will be added with the database.");
+      post.comments = (post.comments || 0) + 1;
+      savePosts();
+      renderPosts();
+
+      alert("Comment count updated. Full comments will be added later.");
     }
   });
 
@@ -233,27 +430,36 @@ document.addEventListener("DOMContentLoaded", () => {
   // SHARE SYSTEM
   // ==========================
 
-  document.addEventListener("click", async (event) => {
+  postsContainer?.addEventListener("click", async (event) => {
     const button = event.target.closest(".share-btn");
-
     if (!button) return;
 
     const card = button.closest(".post-card");
-    const caption = card?.querySelector(".post-caption")?.textContent || "";
+    const post = posts.find((item) => item.id === card?.dataset.postId);
+
+    if (!post) return;
 
     const shareData = {
       title: "Frenzo",
-      text: caption || "Check out this post on Frenzo!",
+      text: post.caption || "Check out this post on Frenzo!",
       url: window.location.href
     };
 
     try {
       if (navigator.share) {
         await navigator.share(shareData);
+        post.shares = (post.shares || 0) + 1;
+        savePosts();
+        renderPosts();
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(
           shareData.text + "\n" + shareData.url
         );
+
+        post.shares = (post.shares || 0) + 1;
+        savePosts();
+        renderPosts();
+
         alert("Post link copied!");
       } else {
         alert("Sharing is not supported in this browser.");
@@ -272,11 +478,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("searchButton")
     ?.addEventListener("click", () => {
-
       const query = prompt("Search Frenzo:");
 
       if (query && query.trim()) {
-        alert("Search feature will connect to the user database soon.");
+        alert("Search feature will connect to the database soon.");
       }
     });
 
@@ -301,11 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   navItems.forEach((item) => {
     item.addEventListener("click", () => {
-
-      navItems.forEach((nav) => {
-        nav.classList.remove("active");
-      });
-
+      navItems.forEach((nav) => nav.classList.remove("active"));
       item.classList.add("active");
 
       const page = item.dataset.page;
@@ -323,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // ==========================
-  // FRENZO INITIALIZED
+  // FRENZO READY
   // ==========================
 
   console.log("Frenzo App Initialized!");
