@@ -871,3 +871,185 @@ input {
 .notification-filter:active {
   transform: scale(.97);
 }
+
+/* ==========================
+   FRENZO PROFILE SYSTEM
+========================== */
+
+.profile-cover {
+  height: 165px;
+  margin: 20px 16px 0;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7357f5, #b18cff, #e0c5ff);
+}
+
+.profile-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-edit-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(20, 20, 35, .75);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-main-card {
+  position: relative;
+  margin: 0 16px 22px;
+  padding: 0 17px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0 0 20px 20px;
+  box-shadow: var(--shadow);
+}
+
+.profile-avatar-area {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin-top: -48px;
+  margin-bottom: 12px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7357f5, #b18cff);
+  border: 5px solid var(--surface);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.profile-camera-btn {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: 3px solid var(--surface);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.profile-user-info h2 {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.profile-user-info p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+#profileUsername {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+#profileBio {
+  margin-top: 12px;
+}
+
+.edit-profile-btn {
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--input);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.profile-stats h3 {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.profile-stats p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.profile-post-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 18px 15px;
+}
+
+.profile-post-heading h2 {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.profile-post-heading span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#profilePosts {
+  margin: 0 15px 30px;
+}
+
+.profile-empty {
+  padding: 35px 15px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 17px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.edit-profile-btn:active,
+.cover-edit-btn:active,
+.profile-camera-btn:active {
+  transform: scale(.97);
+}
