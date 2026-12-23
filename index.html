@@ -308,12 +308,94 @@
 </section>
 
 
-    <section id="profilePage" class="app-page" hidden>
-      <div class="friends-heading">
-        <h1>My Profile<span>.</span></h1>
-        <p>Your Frenzo profile is coming together.</p>
+    
+<section id="profilePage" class="app-page" hidden>
+
+  <div class="friends-heading">
+    <p class="welcome-small">YOUR PERSONAL SPACE</p>
+    <h1>My Profile<span>.</span></h1>
+    <p>Express yourself on Frenzo.</p>
+  </div>
+
+  <div class="profile-cover">
+    <img id="profileCoverPreview" src="" alt="Cover Photo">
+
+    <label for="coverPhotoInput" class="cover-edit-btn">
+      <i class="fa-solid fa-camera"></i>
+      Edit Cover
+    </label>
+
+    <input
+      type="file"
+      id="coverPhotoInput"
+      accept="image/*"
+      hidden
+    >
+  </div>
+
+  <div class="profile-main-card">
+
+    <div class="profile-avatar-area">
+
+      <div class="profile-avatar">
+        <img id="profilePhotoPreview" src="" alt="Profile Photo">
+        <span id="profileAvatarLetter">F</span>
       </div>
-    </section>
+
+      <label for="profilePhotoInput" class="profile-camera-btn">
+        <i class="fa-solid fa-camera"></i>
+      </label>
+
+      <input
+        type="file"
+        id="profilePhotoInput"
+        accept="image/*"
+        hidden
+      >
+
+    </div>
+
+    <div class="profile-user-info">
+      <h2 id="profileName">Frenzo User</h2>
+      <p id="profileUsername">@frenzouser</p>
+      <p id="profileBio">Welcome to my Frenzo profile!</p>
+    </div>
+
+    <button id="editProfileButton" class="edit-profile-btn">
+      <i class="fa-solid fa-pen"></i>
+      Edit Profile
+    </button>
+
+    <div class="profile-stats">
+
+      <div>
+        <h3 id="profilePostCount">0</h3>
+        <p>Posts</p>
+      </div>
+
+      <div>
+        <h3 id="profileFriendCount">0</h3>
+        <p>Friends</p>
+      </div>
+
+      <div>
+        <h3>0</h3>
+        <p>Following</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="profile-post-heading">
+    <h2>My Posts</h2>
+    <span>YOUR ACTIVITY</span>
+  </div>
+
+  <div id="profilePosts"></div>
+
+</section>
+
 
   </main>
 
