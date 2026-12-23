@@ -1309,3 +1309,63 @@ input {
   font-size: 12px;
   margin: 0;
 }
+
+/* ==========================
+   FRENZO AVATAR FIX
+========================== */
+
+.create-post .profile-avatar,
+.create-user .profile-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 14px;
+  font-size: 16px;
+  border: none;
+}
+
+/* HOME FEED POLISH */
+
+.feed-section {
+  margin: 22px 15px 30px;
+}
+
+.post-card {
+  transition: transform .2s, box-shadow .2s;
+}
+
+.post-card:active {
+  transform: scale(.995);
+}
+
+.post-caption {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* MOBILE APP POLISH */
+
+@media (max-width: 600px) {
+  .app {
+    width: 100%;
+    padding-bottom: 110px;
+  }
+
+  .topbar {
+    height: 65px;
+  }
+
+  .welcome {
+    min-height: 155px;
+    border-radius: 22px;
+  }
+
+  .post-card {
+    border-radius: 19px;
+  }
+
+  .bottom-nav {
+    min-height: 72px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
