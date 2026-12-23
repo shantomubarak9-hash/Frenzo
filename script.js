@@ -1519,6 +1519,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   // ==========================
+  
+  // ==========================
   // PAGE NAVIGATION
   // ==========================
 
@@ -1527,22 +1529,21 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const pageIds = {
-  Home: "homePage",
-  Friends: "friendsPage",
-  Create: "createPage",
-  Notifications: "notificationsPage",
-  Profile: "profilePage",
-  Search: "searchPage"
-};
+    Home: "homePage",
+    Friends: "friendsPage",
+    Create: "createPage",
+    Notifications: "notificationsPage",
+    Profile: "profilePage",
+    Search: "searchPage"
+  };
 
-function showPage(pageName) {
-  const targetId = pageIds[pageName];
-  if (!targetId) return;
   function showPage(pageName) {
     const targetId = pageIds[pageName];
+
     if (!targetId) return;
 
     const targetPage = document.getElementById(targetId);
+
     if (!targetPage) {
       alert(pageName + " page could not be found.");
       return;
