@@ -568,5 +568,23 @@
     Made for connection
   </div>
 </div>
+  
+<script>
+  window.addEventListener("load", () => {
+    const splash = document.getElementById("frenzoSplash");
+
+    if (splash) {
+      setTimeout(() => {
+        splash.style.opacity = "0";
+        splash.style.visibility = "hidden";
+
+        setTimeout(() => {
+          splash.remove();
+        }, 600);
+      }, 2000);
+    }
+  });
+</script>
+
 </body>
 </html>
