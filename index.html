@@ -536,6 +536,18 @@
 </div>
 
 <script src="script.js?v=8"></script>
-
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => {
+          console.log("Frenzo PWA Ready!");
+        })
+        .catch((error) => {
+          console.log("PWA Error:", error);
+        });
+    });
+  }
+</script>
 </body>
 </html>
