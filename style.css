@@ -2262,3 +2262,81 @@ body.dark .profile-main-card {
   background: var(--surface);
   border-color: var(--border);
 }
+/* =================================
+FRENZO PREMIUM STORIES & FEED
+================================= */
+
+.stories-section {
+padding: 20px 14px 12px;
+}
+
+.stories {
+display: flex;
+gap: 13px;
+overflow-x: auto;
+padding: 12px 2px 16px;
+scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar {
+display: none;
+}
+
+.stories > * {
+flex-shrink: 0;
+transition: transform 0.2s ease;
+}
+
+.stories > *:active {
+transform: scale(0.94);
+}
+
+.feed-section {
+padding: 18px 14px 30px;
+}
+
+#postsContainer {
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+
+.post-card {
+border-radius: 22px;
+margin-bottom: 0;
+background: var(--surface);
+overflow: hidden;
+box-shadow: 0 7px 24px rgba(80, 55, 160, 0.07);
+}
+
+.post-card .post-header {
+padding: 16px;
+}
+
+.post-caption {
+padding: 0 16px 14px;
+font-size: 14px;
+line-height: 1.8;
+}
+
+.post-stats {
+padding: 12px 16px;
+}
+
+.post-actions {
+padding: 11px 10px;
+background: var(--surface);
+}
+
+.post-actions .action-btn {
+border-radius: 13px;
+min-height: 44px;
+}
+
+.post-actions .action-btn:active {
+background: var(--input);
+}
+
+body.dark .post-card {
+box-shadow: 0 7px 24px rgba(0, 0, 0, 0.20);
+}
