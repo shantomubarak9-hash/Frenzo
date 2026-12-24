@@ -2512,3 +2512,59 @@ padding: 0 14px 25px;
 body.dark .profile-main-card {
 box-shadow: 0 10px 30px rgba(0,0,0,.25);
 }
+/* =================================
+FRENZO PREMIUM FRIENDS DESIGN
+================================= */
+
+#friendsPage {
+padding-bottom: 25px;
+}
+
+#friendsPage .friends-heading {
+padding: 25px 18px 20px;
+}
+
+#friendsPage .friends-heading h1 {
+font-size: 28px;
+font-weight: 850;
+letter-spacing: -1px;
+}
+
+#friendsPage .friends-heading p {
+color: var(--muted);
+}
+
+.friend-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 18px;
+margin: 10px 14px;
+padding: 15px;
+box-shadow: 0 5px 18px rgba(80,55,160,.06);
+transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.friend-card:active {
+transform: scale(.98);
+}
+
+.friend-card button {
+border: none;
+border-radius: 11px;
+padding: 10px 14px;
+font-weight: 700;
+}
+
+.friend-card button:first-of-type {
+background: linear-gradient(135deg,#7653f6,#a58aff);
+color: white;
+}
+
+.friend-card button:last-of-type {
+background: var(--input);
+color: var(--muted);
+}
+
+body.dark .friend-card {
+box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
