@@ -16,9 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const openPost = document.getElementById("openPost");
   const createButton = document.getElementById("createButton");
   const photoButton = document.getElementById("photoButton");
-  const photoInput = document.getElementById("photoInput");
-
-  let selectedImage = "";
 
   // ==========================
   // THEME SYSTEM
@@ -311,14 +308,60 @@ document.addEventListener("DOMContentLoaded", () => {
   renderNotifications();
 
   // ==========================
+  // PROFILE DATA
+  // ==========================
+
+  const PROFILE_KEY = "frenzo-profile-v1";
+
+  const profileName = document.getElementById("profileName");
+  const profileUsername = document.getElementById("profileUsername");
+  const profileBio = document.getElementById("profileBio");
+
+  const profilePhotoInput = document.getElementById("profilePhotoInput");
+  const coverPhotoInput = document.getElementById("coverPhotoInput");
+
+  const profilePhotoPreview = document.getElementById("profilePhotoPreview");
+  const profileCoverPreview = document.getElementById("profileCoverPreview");
+  const profileAvatarLetter = document.getElementById("profileAvatarLetter");
+
+  const editProfileButton = document.getElementById("editProfileButton");
+  const profilePostCount = document.getElementById("profilePostCount");
+  const profileFriendCount = document.getElementById("profileFriendCount");
+  const profilePosts = document.getElementById("profilePosts");
+
+  let profileData = {
+    name: "Frenzo User",
+    username: "frenzouser",
+    bio: "Welcome to my Frenzo profile!",
+    photo: "",
+    cover: ""
+  };
+
+  try {
+    const savedProfile = localStorage.getItem(PROFILE_KEY);
+
+    if (savedProfile) {
+      const parsed = JSON.parse(savedProfile);
+
+      if (parsed && typeof parsed === "object") {
+        profileData = { ...profileData, ...parsed };
+      }
+    }
+  } catch (error) {
+    console.log("Profile data could not be loaded.");
+  }
+
+  // ==========================
   // POST STORAGE
   // ==========================
 
   function savePosts() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      return true;
     } catch (error) {
       alert("Storage is full. Try removing some old posts.");
+      return false;
     }
   }
 
@@ -550,7 +593,8 @@ if (Array.isArray(post.commentList) && post.commentList.length > 0) {
   // ==========================
 
   photoButton?.addEventListener("click", () => {
-    photoInput?.click();
+    openCreatePage();
+    createPhotoInput?.click();
   });
 
   function compressImage(file) {
@@ -594,33 +638,6 @@ if (Array.isArray(post.commentList) && post.commentList.length > 0) {
       reader.readAsDataURL(file);
     });
   }
-
-  photoInput?.addEventListener("change", async () => {
-    const file = photoInput.files?.[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      alert("Please select an image.");
-      photoInput.value = "";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      alert("Image must be smaller than 5 MB.");
-      photoInput.value = "";
-      return;
-    }
-
-    try {
-      selectedImage = await compressImage(file);
-      alert("Photo selected! Now create your post.");
-    } catch (error) {
-      alert("Unable to load this image.");
-      selectedImage = "";
-    }
-  });
-
 
   // ==========================
   // PREMIUM CREATE POST SYSTEM
@@ -719,7 +736,11 @@ if (Array.isArray(post.commentList) && post.commentList.length > 0) {
 
     posts.unshift(newPost);
 
-    savePosts();
+    if (!savePosts()) {
+      posts.shift();
+      return;
+    }
+
     renderPosts();
     renderProfile();
 
@@ -771,6 +792,7 @@ if (Array.isArray(post.commentList) && post.commentList.length > 0) {
 
     savePosts();
     renderPosts();
+    renderProfile();
 
     alert("Post deleted!");
   });
@@ -1063,6 +1085,7 @@ if (comment && comment.trim()) {
 
     saveFriends();
     renderMyFriends();
+    renderProfile();
 
     alert(name + " is now your friend!");
   });
@@ -1145,46 +1168,6 @@ if (comment && comment.trim()) {
   // ==========================
   // FRENZO PROFILE SYSTEM
   // ==========================
-
-  const PROFILE_KEY = "frenzo-profile-v1";
-
-  const profileName = document.getElementById("profileName");
-  const profileUsername = document.getElementById("profileUsername");
-  const profileBio = document.getElementById("profileBio");
-
-  const profilePhotoInput = document.getElementById("profilePhotoInput");
-  const coverPhotoInput = document.getElementById("coverPhotoInput");
-
-  const profilePhotoPreview = document.getElementById("profilePhotoPreview");
-  const profileCoverPreview = document.getElementById("profileCoverPreview");
-  const profileAvatarLetter = document.getElementById("profileAvatarLetter");
-
-  const editProfileButton = document.getElementById("editProfileButton");
-  const profilePostCount = document.getElementById("profilePostCount");
-  const profileFriendCount = document.getElementById("profileFriendCount");
-  const profilePosts = document.getElementById("profilePosts");
-
-  let profileData = {
-    name: "Frenzo User",
-    username: "frenzouser",
-    bio: "Welcome to my Frenzo profile!",
-    photo: "",
-    cover: ""
-  };
-
-  try {
-    const savedProfile = localStorage.getItem(PROFILE_KEY);
-
-    if (savedProfile) {
-      const parsed = JSON.parse(savedProfile);
-
-      if (parsed && typeof parsed === "object") {
-        profileData = { ...profileData, ...parsed };
-      }
-    }
-  } catch (error) {
-    console.log("Profile data could not be loaded.");
-  }
 
   function saveProfile() {
     try {
@@ -1394,9 +1377,8 @@ if (comment && comment.trim()) {
     });
   }
 
+  renderMyFriends();
   renderProfile();
-
-
 
   // ==========================
   // FRENZO SEARCH SYSTEM
@@ -1411,9 +1393,16 @@ if (comment && comment.trim()) {
 
   const SEARCH_HISTORY_KEY = "frenzo-search-history-v1";
 
-  let searchHistory = JSON.parse(
-    localStorage.getItem(SEARCH_HISTORY_KEY) || "[]"
-  );
+  let searchHistory = [];
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(SEARCH_HISTORY_KEY) || "[]"
+    );
+    if (Array.isArray(saved)) searchHistory = saved;
+  } catch (error) {
+    searchHistory = [];
+  }
 
   function openSearchPage() {
     showPage("Search");
@@ -1523,19 +1512,27 @@ if (comment && comment.trim()) {
 
       globalSearchResults.appendChild(card);
     });
-
-    if (!searchHistory.includes(query.trim())) {
-      searchHistory.unshift(query.trim());
-      searchHistory = searchHistory.slice(0, 8);
-
-      localStorage.setItem(
-        SEARCH_HISTORY_KEY,
-        JSON.stringify(searchHistory)
-      );
-
-      renderRecentSearches();
-    }
   }
+
+  function saveSearchTerm(term) {
+    if (!term || searchHistory.includes(term)) return;
+
+    searchHistory.unshift(term);
+    searchHistory = searchHistory.slice(0, 8);
+
+    localStorage.setItem(
+      SEARCH_HISTORY_KEY,
+      JSON.stringify(searchHistory)
+    );
+
+    renderRecentSearches();
+  }
+
+  globalSearchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      saveSearchTerm(globalSearchInput.value.trim());
+    }
+  });
 
   globalSearchInput?.addEventListener("input", () => {
     performGlobalSearch(globalSearchInput.value);
