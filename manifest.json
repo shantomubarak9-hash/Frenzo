@@ -1,0 +1,19 @@
+{
+"name": "Frenzo Social",
+"short_name": "Frenzo",
+"description": "Connect, share and discover on Frenzo.",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#f6f7fc",
+"theme_color": "#7357f5",
+"icons": [
+{
+"src": "./logo.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
+}
