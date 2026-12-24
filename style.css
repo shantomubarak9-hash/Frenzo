@@ -2897,3 +2897,136 @@ body.dark .header-actions .icon-btn:not(.theme-toggle) {
   border-color: var(--border);
 }
 
+
+/* =================================
+   FRENZO PREMIUM HERO ANIMATION
+================================= */
+
+.premium-welcome {
+  position: relative;
+  min-height: 260px;
+  padding: 32px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background: linear-gradient(135deg,#5835d6,#805cf5,#b49aff);
+  border-radius: 0 0 30px 30px;
+}
+
+.premium-welcome::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -80px;
+  top: -90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.10);
+}
+
+.premium-welcome .welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+}
+
+.premium-welcome .welcome-small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #e8ddff;
+}
+
+.premium-welcome h1 {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: white;
+}
+
+.premium-welcome h1 span {
+  color: #e2d6ff;
+}
+
+.premium-welcome .welcome-text {
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.85);
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.17);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.premium-welcome .welcome-art {
+  position: relative;
+  width: 95px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.premium-welcome .welcome-art > i {
+  position: relative;
+  z-index: 2;
+  font-size: 72px;
+  color: white;
+  filter: drop-shadow(0 8px 15px rgba(30,10,90,.25));
+  animation: globeFloat 3s ease-in-out infinite;
+}
+
+.globe-glow {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.20);
+  filter: blur(12px);
+}
+
+.globe-star {
+  position: absolute;
+  color: white;
+  font-size: 23px;
+  animation: starFloat 2s ease-in-out infinite alternate;
+}
+
+.star-one {
+  top: 0;
+  right: 0;
+}
+
+.star-two {
+  bottom: 5px;
+  left: 0;
+  animation-delay: .7s;
+}
+
+@keyframes globeFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes starFloat {
+  from { transform: translateY(0) scale(.8); }
+  to { transform: translateY(-8px) scale(1.2); }
+}
+
+@media (max-width: 380px) {
+  .premium-welcome .welcome-content { max-width: 75%; }
+  .premium-welcome h1 { font-size: 23px; }
+  .premium-welcome .welcome-art { width: 65px; }
+  .premium-welcome .welcome-art > i { font-size: 55px; }
+}
