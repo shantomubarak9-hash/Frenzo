@@ -1280,6 +1280,7 @@ if (comment && comment.trim()) {
 
     saveProfile();
     renderProfile();
+    renderPosts();
 
     alert("Profile updated successfully!");
   });
