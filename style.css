@@ -2718,3 +2718,99 @@ background: var(--input);
 body.dark .notification-card {
 box-shadow: 0 5px 18px rgba(0,0,0,.18);
 }
+
+/* =================================
+   FRENZO PREMIUM SPLASH SCREEN
+================================= */
+
+#frenzoSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6744e9, #8965fa, #b19aff);
+  color: white;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.splash-content {
+  text-align: center;
+  animation: splashAppear 1s ease;
+}
+
+.splash-logo {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 18px;
+  padding: 12px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 12px 35px rgba(40,20,100,.2);
+}
+
+.splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.splash-content h1 {
+  margin: 0;
+  font-size: 39px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.splash-content h1 span {
+  color: #e1d7ff;
+}
+
+.splash-content p {
+  margin-top: 9px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,.8);
+}
+
+.splash-loader {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 35px;
+}
+
+.splash-loader span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  animation: splashBounce .7s infinite alternate;
+}
+
+.splash-loader span:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.splash-loader span:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.splash-footer {
+  position: absolute;
+  bottom: 35px;
+  font-size: 11px;
+  color: rgba(255,255,255,.7);
+}
+
+@keyframes splashAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splashBounce {
+  to { transform: translateY(-9px); opacity: .5; }
+}
+
