@@ -3030,3 +3030,35 @@ body.dark .header-actions .icon-btn:not(.theme-toggle) {
   .premium-welcome .welcome-art { width: 65px; }
   .premium-welcome .welcome-art > i { font-size: 55px; }
 }
+
+/* FRENZO CLEAN STORIES - NO RING */
+
+.premium-stories .story-ring {
+  width: 65px;
+  height: 65px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 50%;
+}
+
+.premium-stories .story-avatar {
+  width: 65px;
+  height: 65px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(50,30,100,.10);
+}
+
+.premium-stories .add-ring {
+  background: transparent;
+}
+
+.premium-stories .add-avatar {
+  background: linear-gradient(135deg,#7653f6,#a58aff);
+}
+
+body.dark .premium-stories .story-avatar {
+  border-color: var(--surface);
+}
+
