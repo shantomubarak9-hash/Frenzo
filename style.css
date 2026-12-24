@@ -2568,3 +2568,53 @@ color: var(--muted);
 body.dark .friend-card {
 box-shadow: 0 5px 18px rgba(0,0,0,.18);
 }
+/* =================================
+FRENZO PREMIUM NOTIFICATIONS
+================================= */
+
+#notificationsPage {
+padding-bottom: 30px;
+}
+
+#notificationsPage .friends-heading {
+padding: 25px 18px 20px;
+}
+
+#notificationsPage .friends-heading h1 {
+font-size: 28px;
+font-weight: 850;
+letter-spacing: -1px;
+}
+
+.notification-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 18px;
+margin: 12px 14px;
+padding: 15px;
+box-shadow: 0 5px 18px rgba(80,55,160,.06);
+transition: transform .2s ease;
+}
+
+.notification-card:active {
+transform: scale(.98);
+}
+
+.notification-card p {
+color: var(--text);
+font-size: 13px;
+line-height: 1.6;
+}
+
+.notification-card small {
+color: var(--muted);
+}
+
+.notification-card.unread {
+border-left: 4px solid var(--primary);
+background: var(--input);
+}
+
+body.dark .notification-card {
+box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
