@@ -41,7 +41,6 @@
 
   <main>
 
-    
     <!-- HOME PAGE -->
     <section id="homePage" class="app-page">
 
@@ -154,6 +153,8 @@
         </div>
       </section>
 
+    </section>
+
     <!-- FRIENDS PAGE -->
     <section id="friendsPage" class="app-page" hidden>
 
@@ -257,252 +258,249 @@
 
     </section>
 
-    
-<!-- NOTIFICATIONS PAGE -->
-<section id="notificationsPage" class="app-page" hidden>
+    <!-- NOTIFICATIONS PAGE -->
+    <section id="notificationsPage" class="app-page" hidden>
 
-  <div class="friends-heading">
-    <p class="welcome-small">STAY CONNECTED</p>
-    <h1>Notifications<span>.</span></h1>
-    <p>All your updates, activities and interactions.</p>
-  </div>
-
-  <div class="notification-toolbar">
-    <div>
-      <h2>Recent Activity</h2>
-      <p id="notificationSummary">You're all caught up.</p>
-    </div>
-
-    <button id="markAllRead">
-      Mark all read
-    </button>
-  </div>
-
-  <div class="notification-filters">
-    <button class="notification-filter active" data-filter="all">
-      All
-    </button>
-    <button class="notification-filter" data-filter="unread">
-      Unread
-    </button>
-  </div>
-
-  <div id="notificationsList">
-
-    <div class="notification-empty">
-      <div class="notification-empty-icon">
-        <i class="fa-regular fa-bell"></i>
-      </div>
-      <h3>No notifications yet</h3>
-      <p>When someone interacts with you, updates will appear here.</p>
-    </div>
-
-  </div>
-
-  <button id="clearNotifications" class="clear-notifications">
-    <i class="fa-regular fa-trash-can"></i>
-    Clear all notifications
-  </button>
-
-</section>
-
-
-    
-<section id="profilePage" class="app-page" hidden>
-
-  <div class="friends-heading">
-    <p class="welcome-small">YOUR PERSONAL SPACE</p>
-    <h1>My Profile<span>.</span></h1>
-    <p>Express yourself on Frenzo.</p>
-  </div>
-
-  <div class="profile-cover">
-    <img id="profileCoverPreview" src="" alt="Cover Photo">
-
-    <label for="coverPhotoInput" class="cover-edit-btn">
-      <i class="fa-solid fa-camera"></i>
-      Edit Cover
-    </label>
-
-    <input
-      type="file"
-      id="coverPhotoInput"
-      accept="image/*"
-      hidden
-    >
-  </div>
-
-  <div class="profile-main-card">
-
-    <div class="profile-avatar-area">
-
-      <div class="profile-avatar">
-        <img id="profilePhotoPreview" src="" alt="Profile Photo">
-        <span id="profileAvatarLetter">F</span>
+      <div class="friends-heading">
+        <p class="welcome-small">STAY CONNECTED</p>
+        <h1>Notifications<span>.</span></h1>
+        <p>All your updates, activities and interactions.</p>
       </div>
 
-      <label for="profilePhotoInput" class="profile-camera-btn">
-        <i class="fa-solid fa-camera"></i>
-      </label>
+      <div class="notification-toolbar">
+        <div>
+          <h2>Recent Activity</h2>
+          <p id="notificationSummary">You're all caught up.</p>
+        </div>
 
-      <input
-        type="file"
-        id="profilePhotoInput"
-        accept="image/*"
-        hidden
-      >
-
-    </div>
-
-    <div class="profile-user-info">
-      <h2 id="profileName">Frenzo User</h2>
-      <p id="profileUsername">@frenzouser</p>
-      <p id="profileBio">Welcome to my Frenzo profile!</p>
-    </div>
-
-    <button id="editProfileButton" class="edit-profile-btn">
-      <i class="fa-solid fa-pen"></i>
-      Edit Profile
-    </button>
-
-    <div class="profile-stats">
-
-      <div>
-        <h3 id="profilePostCount">0</h3>
-        <p>Posts</p>
+        <button id="markAllRead">
+          Mark all read
+        </button>
       </div>
 
-      <div>
-        <h3 id="profileFriendCount">0</h3>
-        <p>Friends</p>
+      <div class="notification-filters">
+        <button class="notification-filter active" data-filter="all">
+          All
+        </button>
+        <button class="notification-filter" data-filter="unread">
+          Unread
+        </button>
       </div>
 
-      <div>
-        <h3>0</h3>
-        <p>Following</p>
+      <div id="notificationsList">
+
+        <div class="notification-empty">
+          <div class="notification-empty-icon">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+          <h3>No notifications yet</h3>
+          <p>When someone interacts with you, updates will appear here.</p>
+        </div>
+
       </div>
 
-    </div>
-
-  </div>
-
-  <div class="profile-post-heading">
-    <h2>My Posts</h2>
-    <span>YOUR ACTIVITY</span>
-  </div>
-
-  <div id="profilePosts"></div>
-
-</section>
-
-
-<section id="createPage" class="app-page" hidden>
-
-  <div class="friends-heading">
-    <p class="welcome-small">SHARE YOUR MOMENT</p>
-    <h1>Create Post<span>.</span></h1>
-    <p>What's happening today?</p>
-  </div>
-
-  <div class="create-post-card">
-
-    <div class="create-user">
-      <div class="user-avatar">F</div>
-      <div>
-        <h3 id="createUserName">Frenzo User</h3>
-        <p>Share with everyone</p>
-      </div>
-    </div>
-
-    <textarea
-      id="postText"
-      placeholder="What's on your mind?"
-      maxlength="2000"
-    ></textarea>
-
-    <div id="postImagePreview" class="post-image-preview" hidden>
-      <img id="selectedPostImage" src="" alt="Selected photo">
-      <button id="removePostImage" type="button">
-        <i class="fa-solid fa-xmark"></i>
+      <button id="clearNotifications" class="clear-notifications">
+        <i class="fa-regular fa-trash-can"></i>
+        Clear all notifications
       </button>
-    </div>
 
-    <div class="create-post-options">
-      <label for="createPhotoInput">
-        <i class="fa-solid fa-image"></i>
-        Photo
-      </label>
+    </section>
 
-      <input
-        type="file"
-        id="createPhotoInput"
-        accept="image/*"
-        hidden
-      >
-    </div>
+    <!-- PROFILE PAGE -->
+    <section id="profilePage" class="app-page" hidden>
 
-    <button id="publishPostButton" type="button">
-      <i class="fa-solid fa-paper-plane"></i>
-      Publish Post
-    </button>
+      <div class="friends-heading">
+        <p class="welcome-small">YOUR PERSONAL SPACE</p>
+        <h1>My Profile<span>.</span></h1>
+        <p>Express yourself on Frenzo.</p>
+      </div>
 
-  </div>
+      <div class="profile-cover">
+        <img id="profileCoverPreview" src="" alt="Cover Photo">
 
-</section>
+        <label for="coverPhotoInput" class="cover-edit-btn">
+          <i class="fa-solid fa-camera"></i>
+          Edit Cover
+        </label>
 
-    
-<!-- FRENZO SEARCH PAGE -->
-<section id="searchPage" class="app-page" hidden>
+        <input
+          type="file"
+          id="coverPhotoInput"
+          accept="image/*"
+          hidden
+        >
+      </div>
 
-  <div class="friends-heading">
-    <p class="welcome-small">DISCOVER FRENZO</p>
-    <h1>Search<span>.</span></h1>
-    <p>Find people and explore Frenzo.</p>
-  </div>
+      <div class="profile-main-card">
 
-  <div class="search-page-box">
+        <div class="profile-avatar-area">
 
-    <div class="search-input-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
+          <div class="profile-avatar">
+            <img id="profilePhotoPreview" src="" alt="Profile Photo">
+            <span id="profileAvatarLetter">F</span>
+          </div>
 
-      <input
-        type="text"
-        id="globalSearchInput"
-        placeholder="Search people or username..."
-        autocomplete="off"
-      >
+          <label for="profilePhotoInput" class="profile-camera-btn">
+            <i class="fa-solid fa-camera"></i>
+          </label>
 
-      <button id="clearGlobalSearch" type="button">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
+          <input
+            type="file"
+            id="profilePhotoInput"
+            accept="image/*"
+            hidden
+          >
 
-    <div class="search-section-title">
-      <h3>Recent Searches</h3>
-      <button id="clearSearchHistory" type="button">Clear</button>
-    </div>
+        </div>
 
-    <div id="recentSearches" class="recent-searches">
-      <p class="search-empty">Your recent searches will appear here.</p>
-    </div>
+        <div class="profile-user-info">
+          <h2 id="profileName">Frenzo User</h2>
+          <p id="profileUsername">@frenzouser</p>
+          <p id="profileBio">Welcome to my Frenzo profile!</p>
+        </div>
 
-    <div class="search-section-title">
-      <h3>Search Results</h3>
-    </div>
+        <button id="editProfileButton" class="edit-profile-btn">
+          <i class="fa-solid fa-pen"></i>
+          Edit Profile
+        </button>
 
-    <div id="globalSearchResults">
-      <p class="search-empty">Search for someone on Frenzo.</p>
-    </div>
+        <div class="profile-stats">
 
-  </div>
+          <div>
+            <h3 id="profilePostCount">0</h3>
+            <p>Posts</p>
+          </div>
 
-</section>
+          <div>
+            <h3 id="profileFriendCount">0</h3>
+            <p>Friends</p>
+          </div>
 
+          <div>
+            <h3>0</h3>
+            <p>Following</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="profile-post-heading">
+        <h2>My Posts</h2>
+        <span>YOUR ACTIVITY</span>
+      </div>
+
+      <div id="profilePosts"></div>
+
+    </section>
+
+    <!-- CREATE POST PAGE -->
+    <section id="createPage" class="app-page" hidden>
+
+      <div class="friends-heading">
+        <p class="welcome-small">SHARE YOUR MOMENT</p>
+        <h1>Create Post<span>.</span></h1>
+        <p>What's happening today?</p>
+      </div>
+
+      <div class="create-post-card">
+
+        <div class="create-user">
+          <div class="user-avatar">F</div>
+          <div>
+            <h3 id="createUserName">Frenzo User</h3>
+            <p>Share with everyone</p>
+          </div>
+        </div>
+
+        <textarea
+          id="postText"
+          placeholder="What's on your mind?"
+          maxlength="2000"
+        ></textarea>
+
+        <div id="postImagePreview" class="post-image-preview" hidden>
+          <img id="selectedPostImage" src="" alt="Selected photo">
+          <button id="removePostImage" type="button">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="create-post-options">
+          <label for="createPhotoInput">
+            <i class="fa-solid fa-image"></i>
+            Photo
+          </label>
+
+          <input
+            type="file"
+            id="createPhotoInput"
+            accept="image/*"
+            hidden
+          >
+        </div>
+
+        <button id="publishPostButton" type="button">
+          <i class="fa-solid fa-paper-plane"></i>
+          Publish Post
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- FRENZO SEARCH PAGE -->
+    <section id="searchPage" class="app-page" hidden>
+
+      <div class="friends-heading">
+        <p class="welcome-small">DISCOVER FRENZO</p>
+        <h1>Search<span>.</span></h1>
+        <p>Find people and explore Frenzo.</p>
+      </div>
+
+      <div class="search-page-box">
+
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="globalSearchInput"
+            placeholder="Search people or username..."
+            autocomplete="off"
+          >
+
+          <button id="clearGlobalSearch" type="button">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="search-section-title">
+          <h3>Recent Searches</h3>
+          <button id="clearSearchHistory" type="button">Clear</button>
+        </div>
+
+        <div id="recentSearches" class="recent-searches">
+          <p class="search-empty">Your recent searches will appear here.</p>
+        </div>
+
+        <div class="search-section-title">
+          <h3>Search Results</h3>
+        </div>
+
+        <div id="globalSearchResults">
+          <p class="search-empty">Search for someone on Frenzo.</p>
+        </div>
+
+      </div>
+
+    </section>
 
   </main>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
+
     <button class="nav-item active" data-page="Home">
       <i class="fa-solid fa-house"></i>
       <span>Home</span>
@@ -527,12 +525,12 @@
       <i class="fa-regular fa-user"></i>
       <span>Profile</span>
     </button>
+
   </nav>
 
 </div>
-<script>
-  alert("HTML JavaScript Working!");
-</script>
- <script src="script.js?v=7"></script>
+
+<script src="script.js?v=8"></script>
+
 </body>
 </html>
