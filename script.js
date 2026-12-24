@@ -1616,6 +1616,13 @@ if (comment && comment.trim()) {
       showPage(item.dataset.page);
     });
   });
+  const home = document.getElementById("homePage");
+
+if (home) {
+  document.querySelectorAll(".app-page").forEach((page) => {
+    if (page !== home) home.parentElement.appendChild(page);
+  });
+}
 
   // ==========================
   // FRENZO READY
