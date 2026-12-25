@@ -1,4 +1,3 @@
-
 :root {
   --bg: #f6f7fc;
   --surface: #ffffff;
@@ -2161,12 +2160,6 @@ body {
   color: var(--text);
 }
 
-.friends-heading h1 {
-  color: var(--text);
-  font-weight: 850;
-  letter-spacing: -0.7px;
-}
-
 /* PREMIUM STORIES */
 
 .stories {
@@ -2530,10 +2523,6 @@ font-weight: 850;
 letter-spacing: -1px;
 }
 
-#friendsPage .friends-heading p {
-color: var(--muted);
-}
-
 .friend-card {
 background: var(--surface);
 border: 1px solid var(--border);
@@ -2553,16 +2542,6 @@ border: none;
 border-radius: 11px;
 padding: 10px 14px;
 font-weight: 700;
-}
-
-.friend-card button:first-of-type {
-background: linear-gradient(135deg,#7653f6,#a58aff);
-color: white;
-}
-
-.friend-card button:last-of-type {
-background: var(--input);
-color: var(--muted);
 }
 
 body.dark .friend-card {
@@ -2618,107 +2597,6 @@ background: var(--input);
 body.dark .notification-card {
 box-shadow: 0 5px 18px rgba(0,0,0,.18);
 }
-/* =================================
-FRENZO PREMIUM NOTIFICATIONS
-================================= */
-
-#notificationsPage {
-padding-bottom: 30px;
-}
-
-#notificationsPage .friends-heading {
-padding: 25px 18px 20px;
-}
-
-#notificationsPage .friends-heading h1 {
-font-size: 28px;
-font-weight: 850;
-letter-spacing: -1px;
-}
-
-.notification-card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 18px;
-margin: 12px 14px;
-padding: 15px;
-box-shadow: 0 5px 18px rgba(80,55,160,.06);
-transition: transform .2s ease;
-}
-
-.notification-card:active {
-transform: scale(.98);
-}
-
-.notification-card p {
-color: var(--text);
-font-size: 13px;
-line-height: 1.6;
-}
-
-.notification-card small {
-color: var(--muted);
-}
-
-.notification-card.unread {
-border-left: 4px solid var(--primary);
-background: var(--input);
-}
-
-body.dark .notification-card {
-box-shadow: 0 5px 18px rgba(0,0,0,.18);
-}
-/* =================================
-FRENZO PREMIUM NOTIFICATIONS
-================================= */
-
-#notificationsPage {
-padding-bottom: 30px;
-}
-
-#notificationsPage .friends-heading {
-padding: 25px 18px 20px;
-}
-
-#notificationsPage .friends-heading h1 {
-font-size: 28px;
-font-weight: 850;
-letter-spacing: -1px;
-}
-
-.notification-card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 18px;
-margin: 12px 14px;
-padding: 15px;
-box-shadow: 0 5px 18px rgba(80,55,160,.06);
-transition: transform .2s ease;
-}
-
-.notification-card:active {
-transform: scale(.98);
-}
-
-.notification-card p {
-color: var(--text);
-font-size: 13px;
-line-height: 1.6;
-}
-
-.notification-card small {
-color: var(--muted);
-}
-
-.notification-card.unread {
-border-left: 4px solid var(--primary);
-background: var(--input);
-}
-
-body.dark .notification-card {
-box-shadow: 0 5px 18px rgba(0,0,0,.18);
-}
-
 /* =================================
    FRENZO PREMIUM SPLASH SCREEN
 ================================= */
@@ -3385,3 +3263,23 @@ body.dark .premium-stories .story-avatar {
   font-size: 10px;
 }
 
+/* ===== BUG FIXES ===== */
+.create-user .user-avatar { background: linear-gradient(135deg,#7653f6,#a58aff); flex-shrink: 0; }
+
+.profile-avatar-area { width: 112px; height: 112px; margin-left: auto; margin-right: auto; }
+.profile-camera-btn { right: 0; bottom: 0; margin: 0; }
+
+.feed-section { margin-left: 0; margin-right: 0; }
+.post-card { padding: 0; }
+.post-image { margin: 0 14px; }
+.user-post-image { width: calc(100% - 28px); margin: 0 14px 12px; }
+
+.search-page-box { margin: 22px 16px 30px; }
+#friendsPage .friend-card { margin-left: 0; margin-right: 0; }
+#notificationsList .notification-card { margin-left: 0; margin-right: 0; }
+#profilePosts .post-caption { margin-top: 14px; }
+.profile-post-date { padding: 0 16px 14px; font-size: 11px; color: var(--muted); }
+@media (max-width: 480px) { .bottom-nav { transform: none; } }
+.stories-subtitle { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 4px; }
+.notification-card.unread::before { display: none; }
+.bottom-nav .create-nav { box-shadow: none; }
