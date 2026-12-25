@@ -1620,12 +1620,14 @@ function renderChatHistory() {
 }
   // OPEN CHAT
   function openFrenzoChat(name = "Alex Morgan") {
-    document.getElementById("chatUserName").textContent = name;
-    document.getElementById("chatUserStatus").textContent = "Demo Chat";
+  document.getElementById("chatUserName").textContent = name;
+  document.getElementById("chatUserStatus").textContent = "Demo Chat";
 
-    chatScreen.hidden = false;
-    chatInput.focus();
-  }
+  renderChatHistory();
+
+  chatScreen.hidden = false;
+  chatInput.focus();
+}
 
   // OPEN DEMO CONVERSATION
   document.getElementById("demoConversation")
