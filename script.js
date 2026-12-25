@@ -1612,11 +1612,35 @@ function renderChatHistory() {
     time.textContent = new Date(item.createdAt).toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit"
-    });
-
-    message.append(text, time);
+    });    message.append(text, time);
     chatMessages.appendChild(message);
   });
+
+  // RESTORE INBOX LAST MESSAGE
+  if (chatHistory.length > 0) {
+    const lastMessage = chatHistory[chatHistory.length - 1];
+
+    const demoPreview = document.querySelector(
+      "#demoConversation .conversation-details p"
+    );
+
+    if (demoPreview) {
+      demoPreview.textContent = lastMessage.text;
+    }
+
+    const demoTime = document.querySelector(
+      "#demoConversation .conversation-time"
+    );
+
+    if (demoTime) {
+      demoTime.textContent = new Date(
+        lastMessage.createdAt
+      ).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+  }
 }
   // OPEN CHAT
   function openFrenzoChat(name = "Alex Morgan") {
