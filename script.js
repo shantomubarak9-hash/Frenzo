@@ -1661,18 +1661,40 @@ function renderChatHistory() {
     message.append(text, time);
 chatMessages.appendChild(message);
 
-// SAVE MESSAGE
-chatHistory.push({
-  text: messageText,
-  type: "sent",
-  createdAt: Date.now()
-});
+  // SEND MESSAGE
+  function sendFrenzoMessage() {
+    const messageText = chatInput.value.trim();
 
-saveChatHistory();
+    if (!messageText) return;
 
-chatInput.value = "";
-chatMessages.scrollTop = chatMessages.scrollHeight;
-}
+    const message = document.createElement("div");
+    message.className = "message sent";
+
+    const text = document.createElement("p");
+    text.textContent = messageText;
+
+    const time = document.createElement("span");
+    time.textContent = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    message.append(text, time);
+    chatMessages.appendChild(message);
+
+    // SAVE MESSAGE
+    chatHistory.push({
+      text: messageText,
+      type: "sent",
+      createdAt: Date.now()
+    });
+
+    saveChatHistory();
+
+    chatInput.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
   sendChatButton?.addEventListener("click", sendFrenzoMessage);
 
   chatInput?.addEventListener("keydown", (event) => {
