@@ -1776,9 +1776,9 @@ if (demoTime) {
     });
   }
 
-  navItems.forEach((item) => {
+    navItems.forEach((item) => {
     item.addEventListener("click", () => {
-      showPage(item.dataset.page);
+      showPage(item.dataset.name);
     });
   });
   const home = document.getElementById("homePage");
