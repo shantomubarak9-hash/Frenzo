@@ -1690,6 +1690,23 @@ chatMessages.appendChild(message);
     });
 
     saveChatHistory();
+    // UPDATE INBOX LAST MESSAGE
+const demoPreview = document.querySelector(
+  "#demoConversation .conversation-details p"
+);
+
+if (demoPreview) {
+  demoPreview.textContent = messageText;
+}
+
+const demoTime = document.querySelector(
+  "#demoConversation .conversation-time"
+);
+
+if (demoTime) {
+  demoTime.textContent = "Now";
+}
+    
 
     chatInput.value = "";
     chatMessages.scrollTop = chatMessages.scrollHeight;
