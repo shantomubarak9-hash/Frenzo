@@ -1843,6 +1843,25 @@ if (home) {
   // Show the last saved message in the inbox after a reload
   renderChatHistory();
 
+    // ==========================
+  // FRENZO SPLASH SCREEN
+  // ==========================
+
+  const splashScreen = document.getElementById("frenzoSplash");
+
+  if (splashScreen) {
+    setTimeout(() => {
+      splashScreen.style.transition = "opacity 0.5s ease";
+      splashScreen.style.opacity = "0";
+      splashScreen.style.pointerEvents = "none";
+
+      setTimeout(() => {
+        splashScreen.style.display = "none";
+      }, 550);
+
+    }, 2000);
+  }
+
   // ==========================
   // FRENZO READY
   // ==========================
