@@ -1635,12 +1635,20 @@ function saveChatHistory() {
     });
 
     message.append(text, time);
-    chatMessages.appendChild(message);
+chatMessages.appendChild(message);
 
-    chatInput.value = "";
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
+// SAVE MESSAGE
+chatHistory.push({
+  text: messageText,
+  type: "sent",
+  createdAt: Date.now()
+});
 
+saveChatHistory();
+
+chatInput.value = "";
+chatMessages.scrollTop = chatMessages.scrollHeight;
+}
   sendChatButton?.addEventListener("click", sendFrenzoMessage);
 
   chatInput?.addEventListener("keydown", (event) => {
