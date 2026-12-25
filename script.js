@@ -1579,7 +1579,8 @@ if (comment && comment.trim()) {
     Create: "createPage",
     Notifications: "notificationsPage",
     Profile: "profilePage",
-    Search: "searchPage"
+    Search: "searchPage",
+Messages: "messagesPage"
   };
 
   function showPage(pageName) {
