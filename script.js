@@ -1570,6 +1570,28 @@ if (comment && comment.trim()) {
   const chatScreen = document.getElementById("chatScreen");
   const chatMessages = document.getElementById("chatMessages");
   const chatInput = document.getElementById("chatMessageInput");
+  const CHAT_STORAGE_KEY = "frenzo-chat-history-v1";
+
+let chatHistory = [];
+
+try {
+  chatHistory = JSON.parse(
+    localStorage.getItem(CHAT_STORAGE_KEY) || "[]"
+  );
+
+  if (!Array.isArray(chatHistory)) {
+    chatHistory = [];
+  }
+} catch (error) {
+  chatHistory = [];
+}
+
+function saveChatHistory() {
+  localStorage.setItem(
+    CHAT_STORAGE_KEY,
+    JSON.stringify(chatHistory)
+  );
+}
 
   const sendChatButton = document.getElementById("sendChatMessage");
   const backToMessages = document.getElementById("backToMessages");
