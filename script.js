@@ -1738,16 +1738,15 @@ if (demoTime) {
     ".nav-item[data-page]"
   );
 
-  const pageIds = {
+    const pageIds = {
     Home: "homePage",
     Friends: "friendsPage",
     Create: "createPage",
     Notifications: "notificationsPage",
     Profile: "profilePage",
     Search: "searchPage",
-Messages: "messagesPage"
+    Messages: "messagesPage"
   };
-
   function showPage(pageName) {
     const targetId = pageIds[pageName];
 
