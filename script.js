@@ -1595,7 +1595,29 @@ function saveChatHistory() {
 
   const sendChatButton = document.getElementById("sendChatMessage");
   const backToMessages = document.getElementById("backToMessages");
+// RESTORE SAVED CHAT MESSAGES
+function renderChatHistory() {
+  chatMessages.innerHTML = `
+    <div class="chat-date">Today</div>
+  `;
 
+  chatHistory.forEach((item) => {
+    const message = document.createElement("div");
+    message.className = "message sent";
+
+    const text = document.createElement("p");
+    text.textContent = item.text;
+
+    const time = document.createElement("span");
+    time.textContent = new Date(item.createdAt).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    message.append(text, time);
+    chatMessages.appendChild(message);
+  });
+}
   // OPEN CHAT
   function openFrenzoChat(name = "Alex Morgan") {
     document.getElementById("chatUserName").textContent = name;
