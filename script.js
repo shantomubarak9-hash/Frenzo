@@ -1563,7 +1563,69 @@ if (comment && comment.trim()) {
     showPage("Messages");
   });
   // ==========================
-  
+    // ==========================
+  // FRENZO CHAT SYSTEM
+  // ==========================
+
+  const chatScreen = document.getElementById("chatScreen");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatInput = document.getElementById("chatMessageInput");
+
+  const sendChatButton = document.getElementById("sendChatMessage");
+  const backToMessages = document.getElementById("backToMessages");
+
+  // OPEN CHAT
+  function openFrenzoChat(name = "Alex Morgan") {
+    document.getElementById("chatUserName").textContent = name;
+    document.getElementById("chatUserStatus").textContent = "Demo Chat";
+
+    chatScreen.hidden = false;
+    chatInput.focus();
+  }
+
+  // OPEN DEMO CONVERSATION
+  document.getElementById("demoConversation")
+    ?.addEventListener("click", () => {
+      openFrenzoChat("Alex Morgan");
+    });
+
+  // BACK TO INBOX
+  backToMessages?.addEventListener("click", () => {
+    chatScreen.hidden = true;
+  });
+
+  // SEND MESSAGE
+  function sendFrenzoMessage() {
+    const messageText = chatInput.value.trim();
+
+    if (!messageText) return;
+
+    const message = document.createElement("div");
+    message.className = "message sent";
+
+    const text = document.createElement("p");
+    text.textContent = messageText;
+
+    const time = document.createElement("span");
+    time.textContent = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    message.append(text, time);
+    chatMessages.appendChild(message);
+
+    chatInput.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  sendChatButton?.addEventListener("click", sendFrenzoMessage);
+
+  chatInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      sendFrenzoMessage();
+    }
+  });
   // ==========================
   // PAGE NAVIGATION
   // ==========================
