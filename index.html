@@ -1,743 +1,378 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="./manifest.json">
-
-<meta name="theme-color" content="#7357f5">
-
-<meta name="mobile-web-app-capable" content="yes">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f7fc">
-  <meta name="description" content="Frenzo - Connect. Share. Explore.">
-  <title>Frenzo - Social Universe</title>
+  <meta name="theme-color" content="#7653f6">
+  <meta name="description" content="Frenzo — your world, your people.">
+  <title>Frenzo — Social</title>
 
-  <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <img src="logo.png" alt="Frenzo" class="brand-logo">
-      <span>frenzo<span class="brand-dot">.</span></span>
+  <!-- SPLASH SCREEN -->
+  <div id="frenzoSplash">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <img src="logo.png" alt="Frenzo logo">
+      </div>
+      <h1>Fren<span>zo</span></h1>
+      <p>YOUR WORLD, YOUR PEOPLE</p>
+      <div class="splash-loader">
+        <span></span><span></span><span></span>
+      </div>
     </div>
+    <div class="splash-footer">Connect • Share • Discover</div>
+  </div>
 
-    <div class="header-actions">
-      <button class="icon-btn" id="searchButton">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </button>
-      <button class="icon-btn" id="messageButton">
-        <i class="fa-regular fa-comment-dots"></i>
-      </button>
-      <button class="icon-btn theme-toggle" id="themeToggle">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-    </div>
-  </header>
+  <main class="app">
 
-  <main>
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="logo.png" alt="Frenzo">
+        <span>Frenzo<span class="brand-dot">.</span></span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchButton" type="button" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
 
     <!-- HOME PAGE -->
     <section id="homePage" class="app-page">
-
-      
-<section class="welcome premium-welcome">
-
-  <div class="welcome-content">
-    <p class="welcome-small">
-      <i class="fa-solid fa-sparkles"></i>
-      YOUR WORLD, YOUR PEOPLE
-    </p>
-
-    <h1>
-      Explore your
-      <br>
-      <span>social universe.</span>
-    </h1>
-
-    <p class="welcome-text">
-      Connect, share and discover something new.
-    </p>
-
-    <div class="welcome-badge">
-      <i class="fa-solid fa-users"></i>
-      Your community starts here
-    </div>
-  </div>
-
-  <div class="welcome-art">
-    <div class="globe-glow"></div>
-    <i class="fa-solid fa-globe"></i>
-    <span class="globe-star star-one">✦</span>
-    <span class="globe-star star-two">✧</span>
-  </div>
-
-</section>
-
-
-<section class="stories-section premium-stories">
-
-  <div class="section-heading">
-    <div>
-      <p class="stories-subtitle">STAY CONNECTED</p>
-      <h2>Stories<span>.</span></h2>
-    </div>
-    <span class="stories-see-all">
-      See all <i class="fa-solid fa-chevron-right"></i>
-    </span>
-  </div>
-
-  <div class="stories">
-
-    <div class="story">
-      <div class="story-ring add-ring">
-        <div class="story-avatar add-avatar">
-          <i class="fa-solid fa-plus"></i>
+      <section class="welcome premium-welcome">
+        <div class="welcome-content">
+          <p class="welcome-small">YOUR WORLD, YOUR PEOPLE</p>
+          <h1>Explore your<br><span>social universe.</span></h1>
+          <p class="welcome-text">Connect, share and discover something new.</p>
         </div>
-      </div>
-      <span>Your story</span>
-    </div>
+        <div class="welcome-art" aria-hidden="true">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+      </section>
 
-    <div class="story">
-      <div class="story-ring">
-        <div class="story-avatar avatar-one">A</div>
-      </div>
-      <span>Alex</span>
-    </div>
-
-    <div class="story">
-      <div class="story-ring">
-        <div class="story-avatar avatar-two">S</div>
-      </div>
-      <span>Sara</span>
-    </div>
-
-    <div class="story">
-      <div class="story-ring">
-        <div class="story-avatar avatar-three">J</div>
-      </div>
-      <span>James</span>
-    </div>
-
-    <div class="story">
-      <div class="story-ring">
-        <div class="story-avatar avatar-four">M</div>
-      </div>
-      <span>Mia</span>
-    </div>
-
-  </div>
-</section>
-
-      <section class="feed-section">
+      <!-- STORIES -->
+      <section class="stories-section">
         <div class="section-heading">
-          <h2>Discover</h2>
-          <span>For you <i class="fa-solid fa-chevron-down"></i></span>
+          <div>
+            <p class="stories-subtitle">FRENZO MOMENTS</p>
+            <h2>Stories</h2>
+          </div>
+          <span>See all</span>
         </div>
 
-        <div class="create-post">
-          <div class="profile-avatar">F</div>
-          <button class="post-input" id="openPost">
-            What's happening today?
-          </button>
-          <button class="photo-btn" id="photoButton">
+        <div class="stories premium-stories" id="storiesContainer">
+          <div class="story story-item" id="addStoryButton">
+            <div class="story-ring add-ring">
+              <div class="story-avatar add-avatar"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <span>Your story</span>
+          </div>
+          <div class="story story-item">
+            <div class="story-ring"><div class="story-avatar avatar-one">A</div></div>
+            <span>Alex</span>
+          </div>
+          <div class="story story-item">
+            <div class="story-ring"><div class="story-avatar avatar-two">S</div></div>
+            <span>Sophia</span>
+          </div>
+          <div class="story story-item">
+            <div class="story-ring"><div class="story-avatar avatar-three">J</div></div>
+            <span>James</span>
+          </div>
+          <div class="story story-item">
+            <div class="story-ring"><div class="story-avatar avatar-four">M</div></div>
+            <span>Mia</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK CREATE -->
+      <section class="feed-section">
+        <div class="create-post" id="quickCreatePost">
+          <div class="profile-avatar">T</div>
+          <button class="post-input" id="openCreatePost" type="button">What's on your mind?</button>
+          <button class="photo-btn" id="quickPhotoButton" type="button" aria-label="Add photo">
             <i class="fa-regular fa-image"></i>
           </button>
         </div>
 
-        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div class="section-heading">
+          <h2>Latest Posts</h2>
+          <span>For you</span>
+        </div>
 
         <div id="postsContainer">
-          <article class="post-card">
-            <div class="post-header">
-              <div class="post-user">
-                <div class="user-avatar avatar-one">A</div>
-                <div>
-                  <h3>Alex Morgan <i class="fa-solid fa-circle-check verified"></i></h3>
-                  <p>2 hours ago · <i class="fa-solid fa-earth-americas"></i></p>
-                </div>
-              </div>
-              <button class="more-btn">
-                <i class="fa-solid fa-ellipsis"></i>
-              </button>
-            </div>
-
-            <p class="post-caption">
-              Every new day is a new opportunity to create something amazing. ✨
-              <br><br>
-              Keep exploring. Keep growing.
-            </p>
-
-            <div class="post-image image-one">
-              <div class="image-overlay">
-                <span>EXPLORE MORE</span>
-                <h2>Find your<br>next adventure.</h2>
-              </div>
-            </div>
-
-            <div class="post-stats">
-              <span><i class="fa-solid fa-heart"></i> <b class="likeCount">248</b> likes</span>
-              <span>32 comments · 12 shares</span>
-            </div>
-
-            <div class="post-actions">
-              <button class="action-btn like-btn">
-                <i class="fa-regular fa-heart"></i> Like
-              </button>
-              <button class="action-btn comment-btn">
-                <i class="fa-regular fa-comment"></i> Comment
-              </button>
-              <button class="action-btn share-btn">
-                <i class="fa-solid fa-share"></i> Share
-              </button>
-            </div>
-          </article>
+          <!-- JavaScript will render posts here. -->
         </div>
       </section>
-
     </section>
 
     <!-- FRIENDS PAGE -->
     <section id="friendsPage" class="app-page" hidden>
-
       <div class="friends-heading">
-        <p class="welcome-small">YOUR SOCIAL CIRCLE</p>
-        <h1>Friends<span>.</span></h1>
-        <p>Connect with people and grow your circle.</p>
+        <p class="welcome-small">BUILD YOUR CIRCLE</p>
+        <h1>Find your <span>people.</span></h1>
+        <p>Discover people and grow your Frenzo community.</p>
       </div>
 
       <div class="friends-search">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="friendSearch"
-          placeholder="Search friends...">
+        <input id="friendSearch" type="search" placeholder="Search people..." autocomplete="off">
       </div>
 
       <section class="friends-section">
         <div class="section-heading">
-          <h2>Friend Requests</h2>
-          <span id="requestCount">2 Requests</span>
+          <h2>People you may know</h2>
         </div>
-
-        <div id="friendRequests">
-
-          <div class="friend-card" data-name="Daniel Smith">
-            <div class="friend-avatar avatar-one">D</div>
-            <div class="friend-info">
-              <h3>Daniel Smith</h3>
-              <p>5 mutual friends</p>
-              <div class="friend-actions">
-                <button class="friend-accept">Confirm</button>
-                <button class="friend-remove">Delete</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="friend-card" data-name="Olivia Brown">
-            <div class="friend-avatar avatar-two">O</div>
-            <div class="friend-info">
-              <h3>Olivia Brown</h3>
-              <p>2 mutual friends</p>
-              <div class="friend-actions">
-                <button class="friend-accept">Confirm</button>
-                <button class="friend-remove">Delete</button>
-              </div>
-            </div>
-          </div>
-
+        <div id="friendsList">
+          <div class="empty-friends">People suggestions will appear here.</div>
         </div>
       </section>
-
-      <section class="friends-section">
-        <div class="section-heading">
-          <h2>People You May Know</h2>
-          <span>Discover</span>
-        </div>
-
-        <div id="suggestedFriends">
-
-          <div class="friend-card" data-name="Sophia Wilson">
-            <div class="friend-avatar avatar-three">S</div>
-            <div class="friend-info">
-              <h3>Sophia Wilson</h3>
-              <p>8 mutual friends</p>
-              <button class="friend-add">+ Add Friend</button>
-            </div>
-          </div>
-
-          <div class="friend-card" data-name="Noah Johnson">
-            <div class="friend-avatar avatar-four">N</div>
-            <div class="friend-info">
-              <h3>Noah Johnson</h3>
-              <p>3 mutual friends</p>
-              <button class="friend-add">+ Add Friend</button>
-            </div>
-          </div>
-
-          <div class="friend-card" data-name="Emma Davis">
-            <div class="friend-avatar avatar-two">E</div>
-            <div class="friend-info">
-              <h3>Emma Davis</h3>
-              <p>6 mutual friends</p>
-              <button class="friend-add">+ Add Friend</button>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="friends-section">
-        <div class="section-heading">
-          <h2>My Friends</h2>
-          <span id="myFriendCount">0 Friends</span>
-        </div>
-
-        <div id="myFriends">
-          <p class="empty-friends">
-            Your confirmed friends will appear here.
-          </p>
-        </div>
-      </section>
-
-    </section>
-
-    <!-- NOTIFICATIONS PAGE -->
-    <section id="notificationsPage" class="app-page" hidden>
-
-      <div class="friends-heading">
-        <p class="welcome-small">STAY CONNECTED</p>
-        <h1>Notifications<span>.</span></h1>
-        <p>All your updates, activities and interactions.</p>
-      </div>
-
-      <div class="notification-toolbar">
-        <div>
-          <h2>Recent Activity</h2>
-          <p id="notificationSummary">You're all caught up.</p>
-        </div>
-
-        <button id="markAllRead">
-          Mark all read
-        </button>
-      </div>
-
-      <div class="notification-filters">
-        <button class="notification-filter active" data-filter="all">
-          All
-        </button>
-        <button class="notification-filter" data-filter="unread">
-          Unread
-        </button>
-      </div>
-
-      <div id="notificationsList">
-
-        <div class="notification-empty">
-          <div class="notification-empty-icon">
-            <i class="fa-regular fa-bell"></i>
-          </div>
-          <h3>No notifications yet</h3>
-          <p>When someone interacts with you, updates will appear here.</p>
-        </div>
-
-      </div>
-
-      <button id="clearNotifications" class="clear-notifications">
-        <i class="fa-regular fa-trash-can"></i>
-        Clear all notifications
-      </button>
-
-    </section>
-
-    <!-- PROFILE PAGE -->
-    <section id="profilePage" class="app-page" hidden>
-
-      <div class="friends-heading">
-        <p class="welcome-small">YOUR PERSONAL SPACE</p>
-        <h1>My Profile<span>.</span></h1>
-        <p>Express yourself on Frenzo.</p>
-      </div>
-
-      <div class="profile-cover">
-        <img id="profileCoverPreview" src="" alt="Cover Photo">
-
-        <label for="coverPhotoInput" class="cover-edit-btn">
-          <i class="fa-solid fa-camera"></i>
-          Edit Cover
-        </label>
-
-        <input
-          type="file"
-          id="coverPhotoInput"
-          accept="image/*"
-          hidden
-        >
-      </div>
-
-      <div class="profile-main-card">
-
-        <div class="profile-avatar-area">
-
-          <div class="profile-avatar">
-            <img id="profilePhotoPreview" src="" alt="Profile Photo">
-            <span id="profileAvatarLetter">F</span>
-          </div>
-
-          <label for="profilePhotoInput" class="profile-camera-btn">
-            <i class="fa-solid fa-camera"></i>
-          </label>
-
-          <input
-            type="file"
-            id="profilePhotoInput"
-            accept="image/*"
-            hidden
-          >
-
-        </div>
-
-        <div class="profile-user-info">
-          <h2 id="profileName">Frenzo User</h2>
-          <p id="profileUsername">@frenzouser</p>
-          <p id="profileBio">Welcome to my Frenzo profile!</p>
-        </div>
-
-        <button id="editProfileButton" class="edit-profile-btn">
-          <i class="fa-solid fa-pen"></i>
-          Edit Profile
-        </button>
-
-        <div class="profile-stats">
-
-          <div>
-            <h3 id="profilePostCount">0</h3>
-            <p>Posts</p>
-          </div>
-
-          <div>
-            <h3 id="profileFriendCount">0</h3>
-            <p>Friends</p>
-          </div>
-
-          <div>
-            <h3>0</h3>
-            <p>Following</p>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="profile-post-heading">
-        <h2>My Posts</h2>
-        <span>YOUR ACTIVITY</span>
-      </div>
-
-      <div id="profilePosts"></div>
-
     </section>
 
     <!-- CREATE POST PAGE -->
     <section id="createPage" class="app-page" hidden>
-
       <div class="friends-heading">
         <p class="welcome-small">SHARE YOUR MOMENT</p>
-        <h1>Create Post<span>.</span></h1>
-        <p>What's happening today?</p>
+        <h1>Create a <span>Post.</span></h1>
+        <p>Share an update with your Frenzo community.</p>
       </div>
 
       <div class="create-post-card">
-
         <div class="create-user">
-          <div class="user-avatar">F</div>
+          <div class="user-avatar">T</div>
           <div>
-            <h3 id="createUserName">Frenzo User</h3>
-            <p>Share with everyone</p>
+            <h3 id="createUserName">Your Name</h3>
+            <p>Sharing with everyone</p>
           </div>
         </div>
 
-        <textarea
-          id="postText"
-          placeholder="What's on your mind?"
-          maxlength="2000"
-        ></textarea>
-
-        <div id="postImagePreview" class="post-image-preview" hidden>
-          <img id="selectedPostImage" src="" alt="Selected photo">
-          <button id="removePostImage" type="button">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+        <textarea id="postText" placeholder="What's on your mind?" maxlength="2000"></textarea>
 
         <div class="create-post-options">
-          <label for="createPhotoInput">
-            <i class="fa-solid fa-image"></i>
-            Photo
+          <label for="postImageInput">
+            <i class="fa-regular fa-image"></i>
+            Add photo
           </label>
+          <input id="postImageInput" type="file" accept="image/*" hidden>
+        </div>
 
-          <input
-            type="file"
-            id="createPhotoInput"
-            accept="image/*"
-            hidden
-          >
+        <div class="post-image-preview" id="postImagePreview" hidden>
+          <img id="postPreviewImage" src="" alt="Post preview">
+          <button id="removePostImage" type="button" aria-label="Remove image">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
         <button id="publishPostButton" type="button">
-          <i class="fa-solid fa-paper-plane"></i>
-          Publish Post
+          <i class="fa-solid fa-paper-plane"></i> Publish Post
         </button>
-
       </div>
-
     </section>
 
-    <!-- FRENZO SEARCH PAGE -->
-    <section id="searchPage" class="app-page" hidden>
-
+    <!-- NOTIFICATIONS PAGE -->
+    <section id="notificationsPage" class="app-page" hidden>
       <div class="friends-heading">
-        <p class="welcome-small">DISCOVER FRENZO</p>
-        <h1>Search<span>.</span></h1>
-        <p>Find people and explore Frenzo.</p>
+        <p class="welcome-small">STAY IN THE LOOP</p>
+        <h1>Your <span>Updates.</span></h1>
+        <p>See what's happening in your community.</p>
       </div>
 
-      <div class="search-page-box">
+      <div class="notification-toolbar">
+        <div>
+          <h2>Notifications</h2>
+          <p>Your latest activity</p>
+        </div>
+        <button id="markAllRead" type="button">Mark all read</button>
+      </div>
 
-        <div class="search-input-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
+      <div class="notification-filters">
+        <button class="notification-filter active" type="button" data-filter="all">All</button>
+        <button class="notification-filter" type="button" data-filter="unread">Unread</button>
+      </div>
 
-          <input
-            type="text"
-            id="globalSearchInput"
-            placeholder="Search people or username..."
-            autocomplete="off"
-          >
+      <div id="notificationsList">
+        <div class="notification-empty">
+          <div class="notification-empty-icon"><i class="fa-regular fa-bell"></i></div>
+          <h3>You're all caught up</h3>
+          <p>New notifications will appear here.</p>
+        </div>
+      </div>
 
-          <button id="clearGlobalSearch" type="button">
-            <i class="fa-solid fa-xmark"></i>
+      <button class="clear-notifications" id="clearNotifications" type="button">
+        Clear notifications
+      </button>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profilePage" class="app-page" hidden>
+      <div class="profile-cover">
+        <img id="profileCoverImage" src="" alt="" hidden>
+        <button class="cover-edit-btn" id="editCoverButton" type="button">
+          <i class="fa-solid fa-camera"></i> Edit cover
+        </button>
+      </div>
+
+      <div class="profile-main-card">
+        <div class="profile-avatar-area">
+          <div class="profile-avatar">
+            <span id="profileAvatarLetter">T</span>
+            <img id="profileAvatarImage" src="" alt="Profile photo">
+          </div>
+          <button class="profile-camera-btn" id="editAvatarButton" type="button" aria-label="Edit profile photo">
+            <i class="fa-solid fa-camera"></i>
           </button>
         </div>
 
-        <div class="search-section-title">
-          <h3>Recent Searches</h3>
-          <button id="clearSearchHistory" type="button">Clear</button>
+        <div class="profile-user-info">
+          <h2 id="profileName">Your Name</h2>
+          <p id="profileUsername">@username</p>
+          <p id="profileBio">Welcome to my Frenzo profile.</p>
         </div>
 
-        <div id="recentSearches" class="recent-searches">
-          <p class="search-empty">Your recent searches will appear here.</p>
-        </div>
+        <button class="edit-profile-btn" id="editProfileButton" type="button">
+          <i class="fa-solid fa-pen"></i> Edit Profile
+        </button>
 
-        <div class="search-section-title">
-          <h3>Search Results</h3>
+        <div class="profile-stats">
+          <div><h3 id="profilePostCount">0</h3><p>Posts</p></div>
+          <div><h3 id="profileFriendsCount">0</h3><p>Friends</p></div>
+          <div><h3 id="profileLikesCount">0</h3><p>Likes</p></div>
         </div>
-
-        <div id="globalSearchResults">
-          <p class="search-empty">Search for someone on Frenzo.</p>
-        </div>
-
       </div>
 
+      <div class="profile-post-heading">
+        <h2>Your Posts</h2>
+        <span>MY TIMELINE</span>
+      </div>
+      <div id="profilePosts">
+        <div class="profile-empty">Your posts will appear here.</div>
+      </div>
     </section>
-    
-<!-- FRENZO MESSENGER PAGE -->
 
-<section id="messagesPage" class="app-page" hidden>
+    <!-- SEARCH PAGE -->
+    <section id="searchPage" class="app-page" hidden>
+      <div class="friends-heading">
+        <p class="welcome-small">DISCOVER FRENZO</p>
+        <h1>Search <span>Frenzo.</span></h1>
+        <p>Find people and explore your community.</p>
+      </div>
 
-  <div class="messages-heading">
-    <div>
-      <p>STAY CONNECTED</p>
-      <h1>Messages<span>.</span></h1>
-    </div>
+      <div class="search-page-box">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="globalSearchInput" type="search" placeholder="Search people or posts..." autocomplete="off">
+          <button id="clearGlobalSearch" type="button" aria-label="Clear search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="recent-searches" id="recentSearches"></div>
+        <div class="search-section-title">Search results</div>
+        <div id="searchResults">
+          <div class="search-empty">Start typing to search Frenzo.</div>
+        </div>
+      </div>
+    </section>
 
-    <button id="newMessageButton">
-      <i class="fa-solid fa-pen-to-square"></i>
-    </button>
-  </div>
+    <!-- MESSAGES PAGE -->
+    <section id="messagesPage" class="app-page" hidden>
+      <div class="messages-heading">
+        <div>
+          <p>STAY CONNECTED</p>
+          <h1>Your <span>Messages</span></h1>
+        </div>
+        <button id="newMessageButton" type="button" aria-label="New message">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+      </div>
 
-  <div class="messages-search">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input
-      type="text"
-      id="messageSearchInput"
-      placeholder="Search conversations..."
-    >
-  </div>
+      <div class="messages-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="messagesSearchInput" type="search" placeholder="Search conversations...">
+      </div>
 
-  <div class="messages-tabs">
-    <button class="message-tab active">All</button>
-    <button class="message-tab">Unread</button>
-  </div>
+      <div class="messages-tabs">
+        <button class="message-tab active" type="button" data-message-filter="all">All</button>
+        <button class="message-tab" type="button" data-message-filter="unread">Unread</button>
+      </div>
 
-   <div id="conversationList">
+      <div id="conversationList">
+        <div class="messages-empty">
+          <i class="fa-regular fa-comments"></i>
+          <h3>No conversations yet</h3>
+          <p>Your conversations will appear here.</p>
+        </div>
+      </div>
+    </section>
 
-  <div class="conversation-item" id="demoConversation">
-    <div class="conversation-avatar">A</div>
-
-    <div class="conversation-details">
-      <h3>Alex Morgan</h3>
-      <p>Hello! Welcome to Frenzo.</p>
-    </div>
-
-    <span class="conversation-time">10:30 AM</span>
-  </div>
-
-</div>
-  
-<!-- FRENZO CHAT SCREEN -->
-
-<div id="chatScreen" hidden>
-
-  <div class="chat-header">
-
-    <button id="backToMessages">
-      <i class="fa-solid fa-arrow-left"></i>
-    </button>
-
-    <div class="chat-user-avatar">A</div>
-
-    <div class="chat-user-info">
-      <h3 id="chatUserName">Alex</h3>
-      <p id="chatUserStatus">Online</p>
-    </div>
-
-    <button id="chatMoreButton">
-      <i class="fa-solid fa-ellipsis-vertical"></i>
-    </button>
-
-  </div>
-
-  <div id="chatMessages" class="chat-messages">
-
-    <div class="chat-date">Today</div>
-
-    <div class="message received">
-      <p>Hello! Welcome to Frenzo.</p>
-      <span>10:30 AM</span>
-    </div>
-
-    <div class="message sent">
-      <p>Thank you!</p>
-      <span>10:31 AM</span>
-    </div>
-
-  </div>
-
-  <div class="chat-input-area">
-
-    <button id="chatEmojiButton">
-      <i class="fa-regular fa-face-smile"></i>
-    </button>
-
-    <input
-      type="text"
-      id="chatMessageInput"
-      placeholder="Write a message..."
-    >
-
-    <button id="sendChatMessage">
-      <i class="fa-solid fa-paper-plane"></i>
-    </button>
-
-  </div>
-
-</div>
-
-
-</section>
-
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-page="homePage" data-name="Home">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+      </button>
+      <button class="nav-item" type="button" data-page="friendsPage" data-name="Friends">
+        <i class="fa-solid fa-user-group"></i><span>Friends</span>
+      </button>
+      <button class="nav-item create-nav" type="button" data-page="createPage" data-name="Create">
+        <i class="fa-solid fa-plus"></i><span>Create</span>
+      </button>
+      <button class="nav-item" type="button" data-page="notificationsPage" data-name="Notifications">
+        <i class="fa-regular fa-bell"></i><span>Alerts</span>
+      </button>
+      <button class="nav-item" type="button" data-page="profilePage" data-name="Profile">
+        <i class="fa-regular fa-user"></i><span>Profile</span>
+      </button>
+    </nav>
 
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
+  <!-- FULL SCREEN CHAT -->
+  <section id="chatScreen" hidden>
+    <header class="chat-header">
+      <button id="closeChatButton" type="button" aria-label="Back to messages">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="chat-user-avatar" id="chatUserAvatar">A</div>
+      <div class="chat-user-info">
+        <h3 id="chatUserName">Alex Morgan</h3>
+        <p id="chatUserStatus">Demo Chat</p>
+      </div>
+      <button id="chatMoreButton" type="button" aria-label="More options">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </button>
+    </header>
 
-    <button class="nav-item active" data-page="Home">
-      <i class="fa-solid fa-house"></i>
-      <span>Home</span>
-    </button>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-date">Today</div>
+    </div>
 
-    <button class="nav-item" data-page="Friends">
-      <i class="fa-solid fa-user-group"></i>
-      <span>Friends</span>
-    </button>
+    <form class="chat-input-area" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Write a message..." autocomplete="off">
+      <button id="sendChatMessage" type="submit" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </section>
 
-    <button class="nav-item create-nav" id="createButton">
-      <i class="fa-solid fa-plus"></i>
-      <span>Create</span>
-    </button>
-
-    <button class="nav-item" data-page="Notifications">
-      <i class="fa-regular fa-bell"></i>
-      <span>Alerts</span>
-    </button>
-
-    <button class="nav-item" data-page="Profile">
-      <i class="fa-regular fa-user"></i>
-      <span>Profile</span>
-    </button>
-
-  </nav>
-
-</div>
-
-<script src="script.js?v=8"></script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js")
-        .then(() => {
-          console.log("Frenzo PWA Ready!");
-        })
-        .catch((error) => {
-          console.log("PWA Error:", error);
-        });
-    });
-  }
-</script>
-  <!-- FRENZO PREMIUM SPLASH SCREEN --><div id="frenzoSplash">
-  <div class="splash-content"><div class="splash-logo">
-  <img src="./logo.png" alt="Frenzo Logo">
-</div>
-
-<h1>Frenzo<span>.</span></h1>
-
-<p>YOUR WORLD. YOUR PEOPLE.</p>
-
-<div class="splash-loader">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
-
-  </div>  <div class="splash-footer">
-    Made for connection
-  </div>
-</div>
-  
-<script>
-  window.addEventListener("load", () => {
-    const splash = document.getElementById("frenzoSplash");
-
-    if (splash) {
-      setTimeout(() => {
-        splash.style.opacity = "0";
-        splash.style.visibility = "hidden";
-
-        setTimeout(() => {
-          splash.remove();
-        }, 600);
-      }, 2000);
-    }
-  });
-</script>
-
+  <!-- Keep JavaScript separate -->
+  <script src="script.js" defer></script>
 </body>
 </html>
