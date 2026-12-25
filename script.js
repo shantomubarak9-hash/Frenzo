@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================
@@ -377,7 +376,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ).map((card) => ({
       id: "post-" + Date.now() + "-" + Math.random(),
       author: getText(card, ".post-user h3") || "Frenzo User",
-      caption: getText(card, ".post-caption"),
+      caption: getText(card, ".post-caption").replace(/[ \t]*\n\s*/g, "\n"),
+      cover: !!card.querySelector(".post-image"),
       image: card.querySelector(".user-post-image")?.src || "",
       likes: Number(
         getText(card, ".likeCount") ||
@@ -440,7 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   avatar.appendChild(avatarImage);
 } else {
-  avatar.textContent = post.author === "You" ? "F" : "U";
+  avatar.textContent = post.author === "You" ? "F" : (post.author || "U").charAt(0);
   avatar.style.background =
     "linear-gradient(135deg,#7357f5,#b18cff)";
 }
@@ -473,6 +473,13 @@ document.addEventListener("DOMContentLoaded", () => {
         caption.className = "post-caption";
         caption.textContent = post.caption;
         card.appendChild(caption);
+      }
+
+      if (post.cover) {
+        const cover = document.createElement("div");
+        cover.className = "post-image image-one";
+        cover.innerHTML = '<div class="image-overlay"><span>EXPLORE MORE</span><h2>Find your<br>next adventure.</h2></div>';
+        card.appendChild(cover);
       }
 
       if (post.image) {
@@ -979,7 +986,7 @@ if (comment && comment.trim()) {
 
     if (friendData.accepted.length === 0) {
       const empty = document.createElement("p");
-      empty.className = "empty-state";
+      empty.className = "empty-friends";
       empty.textContent = "No friends yet. Start adding friends!";
       myFriends.appendChild(empty);
       updateFriendCounts();
@@ -992,7 +999,7 @@ if (comment && comment.trim()) {
       card.dataset.name = friend.name;
 
       const avatar = document.createElement("div");
-      avatar.className = "friend-avatar";
+      avatar.className = "friend-avatar avatar-one";
       avatar.textContent = friend.name.charAt(0).toUpperCase();
 
       const info = document.createElement("div");
@@ -1599,6 +1606,7 @@ function saveChatHistory() {
 function renderChatHistory() {
   chatMessages.innerHTML = `
     <div class="chat-date">Today</div>
+    <div class="message received"><p>Hello! Welcome to Frenzo.</p><span>10:30 AM</span></div>
   `;
 
   chatHistory.forEach((item) => {
@@ -1663,27 +1671,6 @@ function renderChatHistory() {
   backToMessages?.addEventListener("click", () => {
     chatScreen.hidden = true;
   });
-
-  // SEND MESSAGE
-  function sendFrenzoMessage() {
-    const messageText = chatInput.value.trim();
-
-    if (!messageText) return;
-
-    const message = document.createElement("div");
-    message.className = "message sent";
-
-    const text = document.createElement("p");
-    text.textContent = messageText;
-
-    const time = document.createElement("span");
-    time.textContent = new Date().toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-
-    message.append(text, time);
-chatMessages.appendChild(message);
 
   // SEND MESSAGE
   function sendFrenzoMessage() {
@@ -1802,6 +1789,59 @@ if (home) {
     if (page !== home) home.parentElement.appendChild(page);
   });
 }
+
+  // ==========================
+  // EXTRA BUTTONS
+  // ==========================
+
+  const conversation = document.getElementById("demoConversation");
+  const messageSearch = document.getElementById("messageSearchInput");
+  const messageTabs = document.querySelectorAll(".message-tab");
+
+  function filterConversations() {
+    if (!conversation) return;
+    const query = messageSearch?.value.trim().toLowerCase() || "";
+    const unreadOnly = messageTabs[1]?.classList.contains("active");
+    // The demo conversation is always read
+    conversation.hidden =
+      unreadOnly || !conversation.textContent.toLowerCase().includes(query);
+  }
+
+  messageSearch?.addEventListener("input", filterConversations);
+
+  messageTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      messageTabs.forEach((item) => item.classList.toggle("active", item === tab));
+      filterConversations();
+    });
+  });
+
+  document.getElementById("newMessageButton")
+    ?.addEventListener("click", () => openFrenzoChat("Alex Morgan"));
+
+  document.getElementById("chatEmojiButton")
+    ?.addEventListener("click", () => {
+      chatInput.value += "😊";
+      chatInput.focus();
+    });
+
+  document.getElementById("chatMoreButton")
+    ?.addEventListener("click", () => {
+      if (!confirm("Clear your sent messages?")) return;
+      chatHistory = [];
+      saveChatHistory();
+      renderChatHistory();
+      conversation.querySelector("p").textContent = "Hello! Welcome to Frenzo.";
+      conversation.querySelector(".conversation-time").textContent = "10:30 AM";
+    });
+
+  document.querySelectorAll(".story, .stories-see-all")
+    .forEach((item) => {
+      item.addEventListener("click", () => alert("Stories are coming soon!"));
+    });
+
+  // Show the last saved message in the inbox after a reload
+  renderChatHistory();
 
   // ==========================
   // FRENZO READY
