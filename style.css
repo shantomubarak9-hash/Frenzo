@@ -3336,5 +3336,52 @@ body.dark .premium-stories .story-avatar {
   color: white;
   box-shadow: 0 4px 12px rgba(118,83,246,.25);
 }
+/* FRENZO CONVERSATION ITEM */
 
+.conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.conversation-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#7653f6,#a58aff);
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.conversation-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-details h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.conversation-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.conversation-time {
+  color: var(--muted);
+  font-size: 10px;
+}
 
