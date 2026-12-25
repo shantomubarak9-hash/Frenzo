@@ -1559,9 +1559,9 @@ if (comment && comment.trim()) {
   // ==========================
 
   document.getElementById("messageButton")
-    ?.addEventListener("click", () => {
-      alert("Frenzo Messenger is coming soon!");
-    });
+  ?.addEventListener("click", () => {
+    showPage("Messages");
+  });
 
   // ==========================
   
