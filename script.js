@@ -1562,7 +1562,6 @@ if (comment && comment.trim()) {
   ?.addEventListener("click", () => {
     showPage("Messages");
   });
-
   // ==========================
   
   // ==========================
