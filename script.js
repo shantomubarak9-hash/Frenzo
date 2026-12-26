@@ -1601,7 +1601,7 @@ function saveChatHistory() {
 }
 
   const sendChatButton = document.getElementById("sendChatMessage");
-  const backToMessages = document.getElementById("backToMessages");
+const backToMessages = document.getElementById("closeChatButton");
 // RESTORE SAVED CHAT MESSAGES
 function renderChatHistory() {
   chatMessages.innerHTML = `
