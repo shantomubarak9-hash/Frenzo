@@ -1794,7 +1794,7 @@ if (home) {
   // ==========================
 
   const conversation = document.getElementById("demoConversation");
-  const messageSearch = document.getElementById("messageSearchInput");
+  const messageSearch = document.getElementById("messagesSearchInput");
   const messageTabs = document.querySelectorAll(".message-tab");
 
   function filterConversations() {
