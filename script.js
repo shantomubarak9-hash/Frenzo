@@ -1576,7 +1576,7 @@ if (comment && comment.trim()) {
 
   const chatScreen = document.getElementById("chatScreen");
   const chatMessages = document.getElementById("chatMessages");
-  const chatInput = document.getElementById("chatMessageInput");
+  const chatInput = document.getElementById("chatInput");
   const CHAT_STORAGE_KEY = "frenzo-chat-history-v1";
 
 let chatHistory = [];
